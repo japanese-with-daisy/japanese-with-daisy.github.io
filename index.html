@@ -379,8 +379,8 @@ footer .tl{margin-top:8px;font-family:var(--hand);font-weight:700;color:var(--pi
       </div>
       <div class="kanji-path">
         <p class="step">Step 3</p>
-        <h3>JLPT N5 Kanji Path <span class="cs">Coming soon</span></h3>
-        <p class="sub">82 kanji in 11 lessons. Lessons 1 and 2 are ready to watch. The other lessons are coming soon.</p>
+        <h3>JLPT N5 Kanji Path <span class="cs">Coming Soon</span></h3>
+        <p class="sub">82 kanji in 11 lessons. Lessons 1 and 2 are ready to watch. The other lessons are Coming Soon.</p>
         <div class="kgrid" id="kgrid"></div>
         <a class="yt-all" href="https://www.youtube.com/@Japanese_with_Daisy/videos" target="_blank" rel="noopener">See all videos on YouTube →</a>
       </div>
@@ -522,7 +522,7 @@ function lessonCard(n,title,chars,vid){
   const b=document.createElement(vid?"a":"div");
   b.className="lesson"+(vid?"":" is-soon");
   if(vid){b.href=YT(vid);b.target="_blank";b.rel="noopener";}
-  b.innerHTML=`<div class="n">Lesson ${String(n).padStart(2,"0")}</div><div class="t"></div><div class="k" lang="ja"></div>`+(vid?`<span class="watch">▶ Watch</span>`:`<span class="soon">Coming soon</span>`);
+  b.innerHTML=`<div class="n">Lesson ${String(n).padStart(2,"0")}</div><div class="t"></div><div class="k" lang="ja"></div>`+(vid?`<span class="watch">▶ Watch</span>`:`<span class="soon">Coming Soon</span>`);
   b.querySelector(".t").textContent=title;b.querySelector(".k").textContent=chars;
   if(vid)b.setAttribute("aria-label",`Watch Lesson ${n}: ${title} on YouTube`);
   return b;
@@ -534,7 +534,7 @@ function lessonRow([n,chars,vid,title]){
   li.innerHTML=`<span class="n"></span><span class="k" lang="ja"></span>`;
   li.querySelector(".n").textContent=n;li.querySelector(".k").textContent=chars;if(/^[A-Za-z]/.test(chars)){li.querySelector(".k").classList.add("en");li.querySelector(".k").removeAttribute("lang");}
   if(vid){const a=document.createElement("a");a.href=YT(vid);a.target="_blank";a.rel="noopener";a.textContent=title;li.appendChild(a);}
-  else{const sp=document.createElement("span");sp.className="soon";sp.textContent=n==="Extra"?"Extra sounds: video coming soon":"Video coming soon";li.appendChild(sp);}
+  else{const sp=document.createElement("span");sp.className="soon";sp.textContent=n==="Extra"?"Extra sounds: Coming Soon":"Coming Soon";li.appendChild(sp);}
   return li;
 }
 [["hlist",H],["kalist",KA]].forEach(([id,list])=>{const ol=document.getElementById(id);list.forEach(l=>ol.appendChild(lessonRow(l)));});
