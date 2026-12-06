@@ -186,14 +186,12 @@ section>.wrap,header.hero>.wrap,footer>.wrap{position:relative;z-index:1}
 .llist a:hover{color:var(--pink)}
 .llist .soon{font-size:13px;color:var(--pencil)}
 @media (max-width:700px){.llist li{grid-template-columns:1fr;gap:2px}}
-.courses-head{margin-top:56px;margin-bottom:18px}
-.courses-head h3{font-family:var(--hand);font-size:32px;color:var(--pencil)}
-.courses-head .sub{color:var(--pencil);font-size:14px}
 .kana-path .lesson .k{font-size:18px;letter-spacing:.06em;white-space:pre-line;word-break:keep-all;line-height:1.5}
 a.lesson{display:block;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
 a.lesson:hover,a.lesson:focus-visible{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.08)}
 .lesson .watch{display:inline-block;margin-top:8px;font-family:var(--hand);font-weight:700;font-size:13px;color:var(--white);background:var(--pink);padding:3px 12px;border-radius:999px}
-.lesson .soon{display:inline-block;margin-top:8px;font-size:12px;color:var(--pencil)}
+.lesson .soon{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--pencil);background:var(--mint-2);padding:2px 10px;border-radius:999px}
+.cs{display:inline-block;vertical-align:middle;margin-left:10px;font-family:var(--hand);font-size:14px;color:var(--white);background:var(--sky-deep);padding:3px 12px;border-radius:999px}
 .lesson.is-soon{opacity:.75}
 .dl{margin-top:30px;background:var(--white);border-radius:24px;padding:22px}
 .dl h4{margin-top:0}
@@ -305,7 +303,7 @@ footer .tl{margin-top:8px;font-family:var(--hand);font-weight:700;color:var(--pi
       <nav class="explore" aria-label="Explore">
         <a href="#about"><span class="fl" data-fl="mint"></span><span>About me<small>My story and background</small></span></a>
         <a href="#themes"><span class="fl" data-fl="sky"></span><span>Themes<small>What we explore together</small></span></a>
-        <a href="#curriculum"><span class="fl" data-fl="yellow"></span><span>Curriculum<small>Courses, kana and the kanji path</small></span></a>
+        <a href="#curriculum"><span class="fl" data-fl="yellow"></span><span>Curriculum<small>Hiragana, katakana and kanji</small></span></a>
         <a href="#gallery"><span class="fl" data-fl="pink"></span><span>Art gallery<small>Draw what you love about Japan</small></span></a>
       </nav>
     </div>
@@ -381,19 +379,10 @@ footer .tl{margin-top:8px;font-family:var(--hand);font-weight:700;color:var(--pi
       </div>
       <div class="kanji-path">
         <p class="step">Step 3</p>
-        <h3>JLPT N5 Kanji Path</h3>
-        <p class="sub">82 kanji in 11 lessons, six to ten characters at a time. Tap a lesson with a video to watch it on YouTube.</p>
+        <h3>JLPT N5 Kanji Path <span class="cs">Coming soon</span></h3>
+        <p class="sub">82 kanji in 11 lessons. Lessons 1 and 2 are ready to watch. The other lessons are coming soon.</p>
         <div class="kgrid" id="kgrid"></div>
         <a class="yt-all" href="https://www.youtube.com/@Japanese_with_Daisy/videos" target="_blank" rel="noopener">See all videos on YouTube →</a>
-      </div>
-      <div class="courses-head"><h3>Courses</h3><p class="sub">Lessons with Daisy, for every level.</p></div>
-      <div class="cur">
-        <div class="photo"><img src="img/suit.jpg" alt="Daisy at a desk, introducing the lessons"></div>
-        <div class="tracks">
-          <div class="track"><span class="lvl" style="background:var(--mint-deep)">Beginner</span><h3>Beginner &amp; Travel Japanese</h3><ul><li>Greetings, and when to be polite or casual</li><li>Ordering, shopping and asking the way</li><li>Phrases for the places you're visiting</li></ul></div>
-          <div class="track"><span class="lvl" style="background:var(--sky-deep)">JLPT</span><h3>JLPT N5 · N4</h3><ul><li>Core grammar with short, clear explanations</li><li>Lots of speaking practice with meaningful sentences</li><li>Kanji, vocabulary and listening, step by step</li></ul></div>
-          <div class="track"><span class="lvl" style="background:var(--pink)">All levels</span><h3>Free Talk</h3><ul><li>Chat about anime, food, travel and your life</li><li>Gentle corrections after you finish speaking</li><li>Find a natural rhythm instead of word-by-word speech</li></ul></div>
-        </div>
       </div>
     </div>
   </section>
@@ -533,7 +522,7 @@ function lessonCard(n,title,chars,vid){
   const b=document.createElement(vid?"a":"div");
   b.className="lesson"+(vid?"":" is-soon");
   if(vid){b.href=YT(vid);b.target="_blank";b.rel="noopener";}
-  b.innerHTML=`<div class="n">Lesson ${String(n).padStart(2,"0")}</div><div class="t"></div><div class="k" lang="ja"></div>`+(vid?`<span class="watch">▶ Watch</span>`:`<span class="soon">Video coming soon</span>`);
+  b.innerHTML=`<div class="n">Lesson ${String(n).padStart(2,"0")}</div><div class="t"></div><div class="k" lang="ja"></div>`+(vid?`<span class="watch">▶ Watch</span>`:`<span class="soon">Coming soon</span>`);
   b.querySelector(".t").textContent=title;b.querySelector(".k").textContent=chars;
   if(vid)b.setAttribute("aria-label",`Watch Lesson ${n}: ${title} on YouTube`);
   return b;
