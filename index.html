@@ -166,12 +166,24 @@ section>.wrap,header.hero>.wrap,footer>.wrap{position:relative;z-index:1}
 .kanji-path{margin-top:56px}
 .kanji-path h3{font-family:var(--hand);font-size:32px;color:var(--pencil)}
 .kanji-path .sub{color:var(--pencil);font-size:14px}
-.kgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:20px}
+.kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.kana-path{margin-top:56px}
+.kana-path h3{font-family:var(--hand);font-size:32px;color:var(--pencil)}
+.kana-path .sub{color:var(--pencil);font-size:14px}
+.kana-path h4{font-weight:700;font-size:16px;margin-top:22px}
+.kana-path .kgrid{grid-template-columns:repeat(5,1fr);margin-top:10px}
+.kana-path .lesson .k{font-size:18px;letter-spacing:.06em;white-space:pre-line;word-break:keep-all;line-height:1.5}
+a.lesson{display:block;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+a.lesson:hover,a.lesson:focus-visible{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.08)}
+.lesson .watch{display:inline-block;margin-top:8px;font-family:var(--hand);font-weight:700;font-size:13px;color:var(--white);background:var(--pink);padding:3px 12px;border-radius:999px}
+.lesson .soon{display:inline-block;margin-top:8px;font-size:12px;color:var(--pencil)}
+.lesson.is-soon{opacity:.75}
+.yt-all{display:inline-block;margin-top:18px;font-weight:700;font-size:14px;color:var(--mint-ink)}
 .lesson{border-radius:18px;padding:12px 14px;background:var(--white);min-width:0}
 .lesson .n{font-size:12px;color:var(--pencil);font-variant-numeric:tabular-nums}
 .lesson .t{font-weight:700;font-size:13px;line-height:1.4}
 .lesson .k{font-family:var(--hand-ja);font-size:22px;letter-spacing:.1em;margin-top:4px;color:var(--mint-ink);word-break:break-all}
-@media (max-width:900px){.kgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.kgrid,.kana-path .kgrid{grid-template-columns:repeat(2,1fr)}}
 
 /* gallery page */
 .gal-head{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin-bottom:32px}
@@ -262,7 +274,7 @@ footer .tl{margin-top:8px;font-family:var(--hand);font-weight:700;color:var(--pi
       <nav class="explore" aria-label="Explore">
         <a href="#about"><span class="fl" data-fl="mint"></span><span>About me<small>My story and background</small></span></a>
         <a href="#themes"><span class="fl" data-fl="sky"></span><span>Themes<small>What we explore together</small></span></a>
-        <a href="#curriculum"><span class="fl" data-fl="yellow"></span><span>Curriculum<small>Courses and the kanji path</small></span></a>
+        <a href="#curriculum"><span class="fl" data-fl="yellow"></span><span>Curriculum<small>Courses, kana and the kanji path</small></span></a>
         <a href="#gallery"><span class="fl" data-fl="pink"></span><span>Art gallery<small>Draw what you love about Japan</small></span></a>
       </nav>
     </div>
@@ -325,10 +337,19 @@ footer .tl{margin-top:8px;font-family:var(--hand);font-weight:700;color:var(--pi
           <div class="track"><span class="lvl" style="background:var(--pink)">All levels</span><h3>Free Talk</h3><ul><li>Chat about anime, food, travel and your life</li><li>Gentle corrections after you finish speaking</li><li>Find a natural rhythm instead of word-by-word speech</li></ul></div>
         </div>
       </div>
+      <div class="kana-path">
+        <h3>Hiragana &amp; Katakana</h3>
+        <p class="sub">Learn to write every kana neatly, step by step. Tap a lesson to watch it on YouTube.</p>
+        <h4>Hiragana <span lang="ja">ひらがな</span></h4>
+        <div class="kgrid" id="hgrid"></div>
+        <h4>Katakana <span lang="ja">カタカナ</span></h4>
+        <div class="kgrid" id="kagrid"></div>
+      </div>
       <div class="kanji-path">
         <h3>JLPT N5 Kanji Path</h3>
-        <p class="sub">100 kanji in 20 lessons, four to seven characters at a time.</p>
+        <p class="sub">82 kanji in 11 lessons, six to ten characters at a time. Tap a lesson with a video to watch it on YouTube.</p>
         <div class="kgrid" id="kgrid"></div>
+        <a class="yt-all" href="https://www.youtube.com/@Japanese_with_Daisy/videos" target="_blank" rel="noopener">See all videos on YouTube →</a>
       </div>
     </div>
   </section>
@@ -462,12 +483,21 @@ function show(){
 }
 window.addEventListener("hashchange",show);show();
 
-// ---------- kanji path ----------
-const L=[["Numbers 1–5","一二三四五"],["Numbers 6–10","六七八九十"],["Large Numbers & Money","百千万円"],["Days & Nature","日月火水木"],["Weekdays & Years","金土年今毎"],["Time Expressions","時分半午前後"],["People & Family","人男女子父母"],["Friends & Identity","友名何私"],["School & Learning","先生学校語"],["Books & Writing","本文字"],["Positions","上下中外間"],["Directions","左右東西南北"],["Countries & Nature","国山川田"],["Weather & Feelings","天気雨"],["Movement","行来帰入出乗"],["Communication","見聞話読書言"],["Daily Activities","食飲買休会立"],["Size & Qualities","大小高安長"],["Age, Quantity & Colors","新古多少白赤青"],["Everyday Objects","電車駅花"]];
-const kg=document.getElementById("kgrid");
-L.forEach((l,i)=>{const b=document.createElement("div");b.className="lesson";
-  b.innerHTML=`<div class="n">Lesson ${String(i+1).padStart(2,"0")}</div><div class="t"></div><div class="k" lang="ja"></div>`;
-  b.querySelector(".t").textContent=l[0];b.querySelector(".k").textContent=l[1];kg.appendChild(b);});
+// ---------- lesson paths (videos) ----------
+const YT=id=>"https://www.youtube.com/watch?v="+id;
+function lessonCard(n,title,chars,vid){
+  const b=document.createElement(vid?"a":"div");
+  b.className="lesson"+(vid?"":" is-soon");
+  if(vid){b.href=YT(vid);b.target="_blank";b.rel="noopener";}
+  b.innerHTML=`<div class="n">Lesson ${String(n).padStart(2,"0")}</div><div class="t"></div><div class="k" lang="ja"></div>`+(vid?`<span class="watch">▶ Watch</span>`:`<span class="soon">Video coming soon</span>`);
+  b.querySelector(".t").textContent=title;b.querySelector(".k").textContent=chars;
+  if(vid)b.setAttribute("aria-label",`Watch Lesson ${n}: ${title} on YouTube`);
+  return b;
+}
+const H=[["a i u e o + ka ki ku ke ko","あいうえお\nかきくけこ","JfgUPIasRIg"],["sa shi su se so + ta chi tsu te to","さしすせそ\nたちつてと","AOp8nU3X8AQ"],["na ni nu ne no + ha hi fu he ho","なにぬねの\nはひふへほ","jFhKyQR3a3E"],["ma mi mu me mo + ya yu yo","まみむめも\nやゆよ","rmUhqADofg0"],["ra ri ru re ro + wa o n","らりるれろ\nわをん","febcbI9s0kg"]];
+const KA=[["a i u e o + ka ki ku ke ko","アイウエオ\nカキクケコ","qcavg5xeGsY"],["sa shi su se so + ta chi tsu te to","サシスセソ\nタチツテト","L44q_E7rVeQ"],["na ni nu ne no + ha hi fu he ho","ナニヌネノ\nハヒフヘホ","3b0gpmNkVCo"],["ma mi mu me mo + ya yu yo","マミムメモ\nヤユヨ","UaQDv0sHjUQ"],["ra ri ru re ro + wa wo n","ラリルレロ\nワヲン","H8GJ1EDC02w"]];
+const L=[["Basic Kanji & Building Blocks","口日目田門人","IMU-MBGbzhM"],["Days & Weekdays","月火水木金土","kr9j_BTN2dE"],["Time Expressions","年今毎時間分半午前後"],["People, Family & Identity","男女子父母友名何私"],["School & Learning","先生学校本語文字"],["Positions","上下中外左右"],["Countries, Nature & Weather","王国山川天気雨"],["Movement & Transportation","行来帰入出乗車駅"],["Communication & Language","見聞話読書言"],["Daily Life & Activities","食飲買休会立電"],["Size, Quantity & Qualities","大小高安長多少新古"]];
+[["hgrid",H],["kagrid",KA],["kgrid",L]].forEach(([id,list])=>{const g=document.getElementById(id);list.forEach((l,i)=>g.appendChild(lessonCard(i+1,l[0],l[1],l[2])));});
 
 // ---------- gallery (approved pictures listed in gallery.json) ----------
 fetch("gallery.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(list=>{
