@@ -201,6 +201,14 @@ a.lesson:hover,a.lesson:focus-visible{transform:translateY(-2px);box-shadow:0 8p
 .dl-grid{display:grid;grid-template-columns:2fr 2fr 1fr;gap:16px;margin-top:14px;align-items:start}
 .dl-card.tall img{aspect-ratio:auto;height:auto}
 .dl-card.tall .cap{flex-direction:column;align-items:flex-start}
+.dl-sub{margin-top:26px;font-weight:700;font-size:16px}
+.dl-vocab{grid-template-columns:repeat(2,1fr)}
+.dl-card.vq{cursor:default}
+.dl-card.vq:hover{transform:none;box-shadow:none}
+.dl-card .pair{display:flex;gap:6px;flex-wrap:wrap}
+.dl-card a.btn{text-decoration:none}
+.dl-card a.btn:hover{filter:brightness(1.05)}
+.dl-card .btn.alt{background:var(--pink)}
 .dl-card{display:block;color:inherit;text-decoration:none;border-radius:18px;overflow:hidden;background:var(--mint-2);transition:transform .15s,box-shadow .15s}
 .dl-card:hover,.dl-card:focus-visible{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.08)}
 .dl-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
@@ -360,11 +368,17 @@ footer .tl{margin-top:8px;font-family:var(--hand);font-weight:700;color:var(--pi
       <div class="head"><h2>Lesson curriculum <span class="fl" data-fl="white"></span></h2><p class="ja">いっしょに学んでいくこと</p></div>
       <div class="dl dl-top" id="downloads">
         <h4>Free downloads <span lang="ja">無料ダウンロード</span></h4>
-        <p class="sub">Print the charts (colors show the stroke order), or set the wallpaper on your phone.</p>
+        <p class="sub">Kana charts, a phone wallpaper and vocabulary quizzes. Free to download and print.</p>
         <div class="dl-grid">
           <a class="dl-card" href="downloads/Japanese-with-Daisy_Hiragana-Chart.pdf" download><img src="img/hiragana-chart-thumb.jpg" alt="Hiragana chart with color-coded stroke order" loading="lazy"><span class="cap">Hiragana chart (PDF)<span class="btn">⬇ Download</span></span></a>
           <a class="dl-card" href="downloads/Japanese-with-Daisy_Katakana-Chart.pdf" download><img src="img/katakana-chart-thumb.jpg" alt="Katakana chart with color-coded stroke order" loading="lazy"><span class="cap">Katakana chart (PDF)<span class="btn">⬇ Download</span></span></a>
           <a class="dl-card tall" href="downloads/Japanese-with-Daisy_Kana-Phone-Wallpaper.png" download><img src="img/kana-wallpaper-thumb.jpg" alt="Phone wallpaper with hiragana, katakana and romaji" loading="lazy"><span class="cap">Phone wallpaper (PNG)<span class="btn">⬇ Download</span></span></a>
+        </div>
+        <h5 class="dl-sub">Vocabulary quizzes: verbs (plain form)</h5>
+        <p class="sub">Fill in the dictionary, negative, past and past negative forms, then check with the answer sheet.</p>
+        <div class="dl-grid dl-vocab">
+          <div class="dl-card vq"><img src="img/n5-verbs-thumb.jpg" alt="N5 verbs plain form quiz sheet" loading="lazy"><span class="cap">N5 verbs (PDF)<span class="pair"><a class="btn" href="downloads/Japanese-with-Daisy_N5-Verbs-Plain-Form_Quiz.pdf" download>⬇ Quiz</a><a class="btn alt" href="downloads/Japanese-with-Daisy_N5-Verbs-Plain-Form_Answers.pdf" download>⬇ Answers</a></span></span></div>
+          <div class="dl-card vq"><img src="img/n4-verbs-thumb.jpg" alt="N4 verbs plain form quiz sheet" loading="lazy"><span class="cap">N4 verbs (PDF)<span class="pair"><a class="btn" href="downloads/Japanese-with-Daisy_N4-Verbs-Plain-Form_Quiz.pdf" download>⬇ Quiz</a><a class="btn alt" href="downloads/Japanese-with-Daisy_N4-Verbs-Plain-Form_Answers.pdf" download>⬇ Answers</a></span></span></div>
         </div>
       </div>
       <div class="kana-path">
