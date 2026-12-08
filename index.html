@@ -27,7 +27,7 @@ if (window.SITE.getConsent() === "granted") window.SITE.loadAnalytics();
 </script>
 <title>Japanese with Daisy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@400;500;600;700;800&family=Nunito:wght@400;600;700&family=Gochi+Hand&family=Klee+One:wght@400;600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Jost:wght@400;500;600&family=Klee+One:wght@400;600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
 <style>
 body{margin:0}[hidden]{display:none!important}
 /* Layout: a pastel notebook in pages — a mint cover page for the mission, then one page per topic. Hand-lettered headings, marker underlines and Daisy's own five-petal mark. Single light look by design. */
@@ -265,113 +265,93 @@ footer .tl{margin-top:8px;font-family:var(--hand);font-weight:700;color:var(--pi
 @media (max-width:600px){footer .wrap{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
 
-/* ===== 2026-12 brand palette (proposal) ===== */
+/* ===== Daisy Web Design Kit v3 demo (2026-12-08): clear pastel, matte clay, symmetric, no teal/navy, no gradient ===== */
 :root{
-  --mint:#C9F1D6;--mint-2:#FFFBF0;--mint-deep:#59C988;--mint-ink:#14532D;--mint-spine:#A6E5BD;
-  --sky:#CFEFFC;--sky-deep:#52B8E8;--sky-ink:#0C4A6E;
-  --yellow:#FFEB91;--yellow-deep:#EAB927;--yellow-ink:#713F12;
-  --pink:#EA6B9A;--pink-fill:#F58BB3;--blush:#FDE2EC;--pink-ink:#831843;
-  --lav:#E1D4FF;--lav-deep:#9D7CF6;--lav-ink:#3B1F7A;
-  --cream:#FFFBF0;--ink:#222629;--pencil:#3D4852;--line:#E9EBEF;
-  --tab:"Playpen Sans",sans-serif;--accent:"Gochi Hand","Playpen Sans",cursive;
+  --white:#FFFFFF;--canvas:#F9FDFB;--mint:#C9F1D6;--mint-pale:#E8F9EF;--sky:#CFEFFC;--yellow:#FFEB91;
+  --pink:#F9BCD3;--hot:#E83E8C;--lavender:#E1D4FF;--peach:#FFC7AE;--ink:#4C524E;--pencil:#666A67;--muted:#666A67;
+  --gray:#E9EBEF;--edge:#BDE7D2;--card-shadow:#D4E8E1;--pink-deep:#B71D61;--line:#E9EBEF;
+  --t:var(--mint);--t-surface:var(--mint-pale);--t-edge:#BDE7D2;--t-shadow:#D4E8E1;
+  --hand:"Fredoka","Zen Maru Gothic",sans-serif;--body:"Jost","Zen Maru Gothic",system-ui,sans-serif;
+  --hand-ja:"Klee One","Zen Maru Gothic",sans-serif;--chapter:"Cormorant Garamond",Georgia,serif;
+  --mint-ink:#4C524E;--mint-deep:#BDE7D2;--sky-deep:#CFEFFC;--cream:#FFFFFF;--blush:#F9BCD3;
 }
-/* sections: flat pastel tints in turn (no grid, no gradient) */
-.bg-mint,.bg-cream,.bg-white,.bg-sky{background:#fff}
-header.hero,footer.bg-mint{background:#C9F1D6}
-.view section:nth-of-type(odd){background:#CFEFFC}
-.view section:nth-of-type(even){background:#E1D4FF}
-header.hero,section.bg-mint,footer.bg-mint{border-block:10px solid var(--mint-spine)}
-header.hero{border-top:0}
-.head h2,.hero h1,.kana-path h3,.kanji-path h3,.dl-top h4,.gal-head h2,.panel h3{color:var(--ink)}
-.mk.b{--c:var(--sky)}.mk.g{--c:var(--mint)}
-.links a[aria-current="page"]{background:var(--mint);color:var(--mint-ink);box-shadow:inset 0 0 0 2px var(--mint-deep)}
-/* cream cards, edges in the 5-colour cycle */
-.pillar,.theme,.llist li,.lesson,.explore a,.track,.dl,.promise-card,.empty{background:var(--cream);border:2px solid var(--e,var(--mint-deep));border-left-width:8px;box-shadow:none}
-.dl{border-left-width:2px}
-.pillar:nth-child(5n+1),.theme:nth-child(5n+1),.llist li:nth-child(5n+1),.lesson:nth-child(5n+1),.explore a:nth-child(5n+1){--e:var(--mint-deep)}
-.pillar:nth-child(5n+2),.theme:nth-child(5n+2),.llist li:nth-child(5n+2),.lesson:nth-child(5n+2),.explore a:nth-child(5n+2){--e:var(--sky-deep)}
-.pillar:nth-child(5n+3),.theme:nth-child(5n+3),.llist li:nth-child(5n+3),.lesson:nth-child(5n+3),.explore a:nth-child(5n+3){--e:var(--yellow-deep)}
-.pillar:nth-child(5n+4),.theme:nth-child(5n+4),.llist li:nth-child(5n+4),.lesson:nth-child(5n+4),.explore a:nth-child(5n+4){--e:var(--pink)}
-.pillar:nth-child(5n),.theme:nth-child(5n),.llist li:nth-child(5n),.lesson:nth-child(5n),.explore a:nth-child(5n){--e:var(--lav-deep)}
-.promise-card{--e:var(--yellow-deep);border-style:dashed;border-left-style:solid}
-/* tabs and badges: fill / clear edge / dark text, in Playpen Sans */
-.step,.cs,.lesson .watch,.lesson .soon,.dl-card .btn,.track .lvl,.llist a::before{font-family:var(--tab);font-weight:700;border:2px solid var(--b);background:var(--f);color:var(--t)}
-.step{--f:var(--mint);--b:var(--mint-deep);--t:var(--mint-ink)}
-.cs,.lesson .soon{--f:var(--lav);--b:var(--lav-deep);--t:var(--lav-ink)}
-.lesson .watch,.llist a::before{--f:var(--blush);--b:var(--pink);--t:var(--pink-ink)}
-.dl-card .btn{--f:var(--mint);--b:var(--mint-deep);--t:var(--mint-ink)}
-.dl-card .btn.alt{--f:var(--blush);--b:var(--pink);--t:var(--pink-ink);background:var(--f);color:var(--t)}
-.llist .n,.lesson .n{font-family:var(--tab);font-weight:700;color:var(--pencil)}
-.llist .soon{font-family:var(--tab);color:var(--lav-ink)}
-.lesson .k{color:var(--ink)}
-.llist a{text-decoration-color:var(--pink)}
-.dl-card{background:#fff;border:2px solid var(--line)}
-.fact .ic{font-family:var(--tab)}
-.btn.primary{background:var(--pink-fill);color:var(--pink-ink);box-shadow:0 4px 0 var(--pink)}
-.btn.ghost{color:var(--mint-ink);box-shadow:inset 0 0 0 2px var(--mint-deep)}
-a,.yt-all{color:var(--mint-ink)}
-.portrait .frame{border-color:#fff;box-shadow:0 0 0 6px var(--mint),0 18px 40px rgba(20,83,45,.14)}
-.bubble{color:var(--pink-ink);border:2px solid var(--pink)}
-.brand{color:var(--pink)}.brand .w{color:var(--sky-deep)}.brand .d{color:var(--yellow-deep)}
-footer .tl{color:var(--pink)}
-.cookie-banner{border-color:var(--pink)}
-
-/* ===== 3D layer (proposal) ===== */
-.pillar,.theme,.llist li,.lesson,.explore a,.track,.promise-card{box-shadow:0 6px 0 var(--e,var(--mint-deep)),0 14px 24px rgba(34,38,41,.08);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
-.dl{box-shadow:0 8px 0 var(--mint-deep),0 18px 30px rgba(34,38,41,.08)}
-.llist li:hover,.explore a:hover,a.lesson:hover,.theme:hover,.pillar:hover{transform:translateY(-4px) perspective(700px) rotateX(4deg);box-shadow:0 10px 0 var(--e,var(--mint-deep)),0 22px 30px rgba(34,38,41,.12)}
-.step,.cs,.lesson .watch,.lesson .soon,.dl-card .btn,.links a[aria-current="page"]{box-shadow:0 3px 0 var(--b,var(--mint-deep))}
-.dl-card{box-shadow:0 5px 0 var(--line),0 12px 20px rgba(34,38,41,.06)}
-.head h2,.hero h1,.kana-path h3,.kanji-path h3{text-shadow:0 3px 0 #fff,0 6px 0 #A6E5BD}
-.deco svg{filter:drop-shadow(0 8px 6px rgba(34,38,41,.16))}
-.portrait{perspective:1000px}
-.portrait .frame{transform:rotateY(-7deg) rotateX(2deg);box-shadow:0 0 0 6px var(--mint),14px 18px 0 var(--mint-spine),0 28px 50px rgba(20,83,45,.18)}
-.badge,.bubble{box-shadow:0 5px 0 var(--pink),0 12px 20px rgba(0,0,0,.1)}
-.badge{box-shadow:0 5px 0 var(--mint-deep),0 12px 20px rgba(0,0,0,.12)}
-@media (prefers-reduced-motion:no-preference){.deco svg{animation:float3d 6s ease-in-out infinite}.deco:nth-child(2n) svg{animation-delay:-3s}}
-@keyframes float3d{50%{transform:translateY(-8px) rotate(10deg)}}
-@media (hover:none){.llist li:hover,.explore a:hover,a.lesson:hover,.theme:hover,.pillar:hover{transform:none}}
-
-/* videos tab + page (proposal) */
-.links a.nav-video{font-family:var(--tab);font-weight:700;color:var(--pink-ink);background:var(--blush);box-shadow:inset 0 0 0 2px var(--pink),0 3px 0 var(--pink);margin-left:6px}
-.links a.nav-video:hover{color:var(--pink-ink);transform:translateY(-1px)}
-.links a.nav-video[aria-current="page"]{background:var(--pink-fill)}
-.sns{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.sns-card{--e:var(--pink);display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;background:var(--cream);border:2px solid var(--e);border-radius:26px;padding:26px;text-decoration:none;color:var(--ink);box-shadow:0 8px 0 var(--e),0 20px 30px rgba(34,38,41,.1);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
-.sns-card.tt{--e:var(--lav-deep)}
-.sns-card:hover{transform:translateY(-4px) perspective(700px) rotateX(4deg)}
-.sns-ic{grid-row:span 2;width:72px;height:72px;border-radius:22px;display:grid;place-items:center;font-size:30px;color:#fff;background:var(--e);box-shadow:0 5px 0 rgba(0,0,0,.18)}
-.sns-card b{display:block;font-family:var(--hand);font-size:28px}
-.sns-card small{color:var(--pencil);font-size:14px}
-.sns-card .go{font-family:var(--tab);font-weight:700;color:var(--pink-ink)}
-.sns-card.tt .go{color:var(--lav-ink)}
+.view[data-view="about"],.view[data-view="gallery"]{--t:var(--peach);--t-surface:#FFF1EB;--t-edge:#FFC7AE;--t-shadow:#F6D9CB}
+.view[data-view="themes"]{--t:var(--sky);--t-surface:#EFFAFF;--t-edge:#CFEFFC;--t-shadow:#D3E9F4}
+body{background:var(--canvas);color:var(--ink);font-family:var(--body);font-weight:400}
+a{color:var(--pink-deep)}
+section,header.hero,footer,.bg-mint,.bg-cream,.bg-white,.bg-sky{background:var(--t-surface);border:0}
+footer{background:var(--white)!important}
+.view section:nth-of-type(even){background:var(--white)}
+/* titles: pop Fredoka, ink, vivid pink accent, centred like the moodboard */
+.head{margin-inline:auto;text-align:center}
+.head h2,.hero h1,.kana-path h3,.kanji-path h3,.dl-top h4,.gal-head h2,.panel h3{font-family:var(--hand);font-weight:700;color:var(--ink);letter-spacing:-.015em;text-shadow:none}
+.head .ja,.hero .ja{font-family:var(--hand-ja);font-weight:600;color:var(--pencil)}
+.head::before{content:"";display:block;width:64px;height:64px;margin:0 auto 10px;background:url(img/clay/daisy.png) center/contain no-repeat}
+.split .head{text-align:left;margin-inline:0}.split .head::before{margin-left:0}
+.hero h1 .name{color:var(--hot)}
+.mk{background:var(--c,var(--yellow));box-shadow:none;border-radius:.3em;padding:.02em .2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.mk.p{--c:var(--pink)}.mk.b{--c:var(--sky)}.mk.g{--c:var(--mint)}
+.fl img{filter:drop-shadow(0 3px 3px rgba(76,82,78,.18))}
+/* nav */
+nav.top{background:rgba(255,255,255,.96);border-bottom:1px solid var(--gray)}
+.brand{font-family:var(--hand);color:var(--hot)}.brand .w{color:var(--ink)}.brand .d{color:var(--hot)}
+.links a{font-family:var(--hand);font-weight:500;color:var(--ink);font-size:15px}
+.links a:hover{color:var(--hot)}
+.links a[aria-current="page"],.links a.nav-video{background:var(--mint);color:var(--ink);box-shadow:inset 0 2px 2px #FFFFFF88,inset 0 -4px 5px #4C524E13,0 3px 0 #9FD6B4}
+.links a.nav-video{background:var(--pink);font-weight:600;margin-left:6px;box-shadow:inset 0 2px 2px #FFFFFF88,inset 0 -4px 5px #4C524E13,0 3px 0 #E6A0BC}
+.links a.nav-video[aria-current="page"]{background:var(--hot);color:#fff}
+/* hero: symmetric clay daisies */
+header.hero{background:var(--mint-pale)}
+.hero .prop{position:absolute;width:clamp(56px,8vw,110px);top:26px;z-index:1;filter:drop-shadow(0 10px 10px rgba(76,82,78,.16))}
+.hero .prop-l{left:3%;transform:rotate(-12deg)}.hero .prop-r{right:3%;transform:rotate(12deg)}
+.hero h1{font-size:clamp(44px,6.4vw,80px);line-height:1.05}
+.hero .tag{font-family:var(--hand);font-weight:500;color:var(--ink)}
+.portrait .frame{border:10px solid #fff;border-radius:200px 200px 28px 28px;box-shadow:0 8px 0 var(--card-shadow),0 24px 40px rgba(76,82,78,.10);transform:none}
+.badge{border:6px solid #fff;box-shadow:0 5px 0 var(--card-shadow)}
+.bubble{font-family:var(--hand-ja);font-weight:600;color:var(--ink);background:#fff;border:0;border-radius:22px;box-shadow:0 4px 0 var(--card-shadow)}
+/* cards: white, round 24, thin theme border, flat clay shadow */
+.pillar,.theme,.llist li,.lesson,.explore a,.track,.dl,.promise-card,.empty,.sns-card,.panel,.art{background:#fff;border:1px solid var(--t-edge);border-radius:24px;box-shadow:0 4px 0 var(--t-shadow);transform:none}
+.pillar,.theme,.lesson,.llist li,.explore a,.sns-card{transition:transform .2s,box-shadow .2s}
+.pillar:hover,.theme:hover,a.lesson:hover,.llist li:hover,.explore a:hover,.sns-card:hover{transform:translateY(-3px);box-shadow:0 7px 0 var(--t-shadow)}
+.promise-card{border:2px solid var(--pink);outline:1px solid var(--pink);outline-offset:-8px;text-align:center}
+.promise-card .t{font-family:var(--chapter);font-style:italic;font-weight:700;font-size:30px;color:var(--ink)}
+.pillar .t,.theme h3,.track h3,.sns-card b{font-family:var(--hand);font-weight:600;color:var(--ink)}
+.explore a{flex-direction:column;text-align:center;gap:6px;padding:18px 14px}
+.explore .clay-ic,.theme .ic img{width:76px;height:76px;object-fit:contain;margin:0 auto;filter:drop-shadow(0 6px 6px rgba(76,82,78,.14))}
+.theme{text-align:center}.theme .ic{font-size:0}
+.themes{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+/* clay pills */
+.step,.cs,.lesson .watch,.lesson .soon,.dl-card .btn,.track .lvl,.btn.primary,.btn.ok,.btn.ghost{font-family:var(--hand);font-weight:600;border:0;border-radius:999px;color:var(--ink);background:var(--b,var(--mint));box-shadow:inset 0 2px 2px #FFFFFF88,inset 0 -4px 5px #4C524E13,0 3px 0 var(--bs,#9FD6B4)}
+.step{--b:var(--mint);font-size:15px;padding:4px 16px}
+.cs,.lesson .soon{--b:var(--lavender);--bs:#C2B0EE}
+.lesson .watch,.dl-card .btn.alt,.btn.primary{--b:var(--pink);--bs:#E6A0BC;color:var(--ink)}
+.dl-card .btn{--b:var(--mint)}
+.llist a::before{content:"▶";background:var(--pink);color:var(--ink);border:0;box-shadow:0 2px 0 #E6A0BC;font-family:var(--hand)}
+.llist a{color:var(--ink);text-decoration-color:var(--hot)}
+.llist .n,.lesson .n{font-family:var(--hand);font-weight:600;color:var(--pencil)}
+.llist .soon{color:var(--pencil);font-family:var(--hand)}
+.lesson .k,.llist .k{color:var(--ink)}
+.kana-path h3,.kanji-path h3{font-size:34px}
+.dl{border-color:var(--t-edge)}.dl-card{background:#fff;border:1px solid var(--gray);box-shadow:0 4px 0 var(--gray)}
+.dl-top{text-align:center}.dl-top .sub{margin-inline:auto}
+/* videos */
+.head h2 .fl{display:none}
+.sns{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:900px;margin:0 auto}
+.sns-card{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;padding:26px;text-decoration:none;color:var(--ink)}
+.sns-ic{grid-row:span 2;width:76px;height:76px;display:grid;place-items:center;font-size:30px}
+.sns-card b{display:block;font-size:28px}.sns-card small{color:var(--pencil);font-size:14px}
+.links a.nav-video{font-family:var(--hand)}
+.sns-ic{background:var(--b,var(--pink));color:var(--ink);box-shadow:inset 0 2px 2px #FFFFFF88,inset 0 -4px 5px #4C524E13,0 4px 0 var(--bs,#E6A0BC);border-radius:24px}
+.sns-card.tt .sns-ic{--b:var(--lavender);--bs:#C2B0EE}
+.sns-card .go{font-family:var(--hand);font-weight:600;color:var(--pink-deep)}
+.sns-card.tt .go{color:var(--pencil)}
+.links a.nav-video{order:0}
+@media (max-width:700px){.links a.nav-video{order:-1;margin-left:0}.hero .prop{top:12px}}
 @media (max-width:760px){.sns{grid-template-columns:1fr}}
-@media (max-width:700px){.links a.nav-video{order:-1;margin-left:0}}
+footer .promise{font-family:var(--hand);color:var(--ink)}footer .tl{font-family:var(--chapter);font-style:italic;font-weight:700;color:var(--hot);font-size:24px}
+.cookie-banner{border:2px solid var(--pink);box-shadow:0 4px 0 #E6A0BC}.cookie-banner b{color:var(--ink)}
+.cookie-banner .yes{background:var(--pink);color:var(--ink);border-color:var(--pink)}.cookie-banner .no{color:var(--ink);border-color:var(--pink)}
 
-
-/* accent font (Gochi Hand), used sparingly */
-.promise-card .t,footer .tl,.sns-card .go{font-family:var(--accent);font-weight:400;letter-spacing:.01em}
-.promise-card .t{font-size:28px}footer .tl{font-size:23px}.sns-card .go{font-size:21px}
-
-/* lettering: extra bold, double outline, offset flat shadow, bouncing letters (no gradient) */
-.fx{--f:#59C988;--o:#14532D;--sh:#FFEB91;font-family:var(--tab)!important;font-weight:800!important;color:var(--f)!important;
-  -webkit-text-stroke:9px #fff;paint-order:stroke fill;letter-spacing:.01em;
-  text-shadow:0 0 0 var(--o),2.5px 0 0 var(--o),-2.5px 0 0 var(--o),0 2.5px 0 var(--o),0 -2.5px 0 var(--o),2px 2px 0 var(--o),-2px 2px 0 var(--o),2px -2px 0 var(--o),-2px -2px 0 var(--o),7px 7px 0 var(--sh)!important}
-.fx .mk{box-shadow:none;padding:0}
-.hero h1.fx .name{color:inherit}
-.fx .cs{text-shadow:none!important;-webkit-text-stroke:0;font-weight:700}
-.hero h1.fx{font-size:clamp(40px,5.6vw,70px)}
-.fx .w{white-space:nowrap;display:inline-block}
-.fx .ch{display:inline-block;transform:translateY(var(--y,0)) rotate(var(--r,0deg))}
-.fx .fl{-webkit-text-stroke:0}
-.fx.c-pink{--f:#EA6B9A;--o:#831843;--sh:#FFEB91}
-.fx.c-sky{--f:#52B8E8;--o:#0C4A6E;--sh:#FFEB91}
-.fx.c-yel{--f:#EAB927;--o:#713F12;--sh:#F58BB3}
-.fx.c-lav{--f:#9D7CF6;--o:#3B1F7A;--sh:#FFEB91}
-.hero h1.fx{-webkit-text-stroke:12px #fff;line-height:1.2}
-.kana-path h3.fx,.kanji-path h3.fx{-webkit-text-stroke:7px #fff}
-@media (prefers-reduced-motion:no-preference){.fx:hover .ch{animation:hop .5s cubic-bezier(.3,1.6,.5,1) calc(var(--i)*25ms)}}
-@keyframes hop{40%{transform:translateY(calc(var(--y,0px) - 6px)) rotate(var(--r,0deg))}}
 </style>
 
 </head>
@@ -388,7 +368,7 @@ footer .tl{color:var(--pink)}
 <main>
 <!-- HOME: mission only -->
 <div class="view" data-view="home">
-  <header class="hero bg-mint">
+  <header class="hero bg-mint"><img class="prop prop-l" src="img/clay/daisy.png" alt=""><img class="prop prop-r" src="img/clay/daisy.png" alt="">
     <div class="wrap">
       <div>
         <h1>Hi, everyone!<br>I'm <span class="name mk">Daisy</span> <span class="fl" data-fl="white"></span></h1>
@@ -417,10 +397,10 @@ footer .tl{color:var(--pink)}
         <div class="shot"><img src="img/mission.jpg" alt="My Mission graphic: Bloom as only we can"></div>
       </div>
       <nav class="explore" aria-label="Explore">
-        <a href="#about"><span class="fl" data-fl="mint"></span><span>About me<small>My story and background</small></span></a>
-        <a href="#themes"><span class="fl" data-fl="sky"></span><span>Themes<small>What we explore together</small></span></a>
-        <a href="#curriculum"><span class="fl" data-fl="yellow"></span><span>Curriculum<small>Hiragana, katakana and kanji</small></span></a>
-        <a href="#gallery"><span class="fl" data-fl="pink"></span><span>Art gallery<small>Draw what you love about Japan</small></span></a>
+        <a href="#about"><img class="clay-ic" src="img/clay/open-book.png" alt=""><span>About me<small>My story and background</small></span></a>
+        <a href="#themes"><img class="clay-ic" src="img/clay/lightbulb.png" alt=""><span>Themes<small>What we explore together</small></span></a>
+        <a href="#curriculum"><img class="clay-ic" src="img/clay/notebook.png" alt=""><span>Curriculum<small>Hiragana, katakana and kanji</small></span></a>
+        <a href="#gallery"><img class="clay-ic" src="img/clay/sakura.png" alt=""><span>Art gallery<small>Draw what you love about Japan</small></span></a>
       </nav>
     </div>
   </section>
@@ -459,11 +439,11 @@ footer .tl{color:var(--pink)}
     <div class="wrap">
       <div class="head"><h2>Five seeds I plant <span class="fl" data-fl="white"></span></h2><p class="ja">いっしょに学んでいく5つのテーマ</p></div>
       <div class="themes">
-        <div class="theme"><div class="ic">✏️</div><h3>Learn Japanese with Daisy</h3><p>Beginner grammar, what Duolingo leaves out, JLPT N5 and natural everyday expressions.</p></div>
-        <div class="theme"><div class="ic">🧠</div><h3>Learn Japanese Smarter</h3><p>Memory, habits, review and motivation, explained through psychology and learning science.</p></div>
-        <div class="theme"><div class="ic">🗾</div><h3>Japanese Culture &amp; Education</h3><p>Culture, society and schools seen through comparative education, strengths and challenges alike.</p></div>
-        <div class="theme"><div class="ic"><span class="fl" data-fl="white"></span></div><h3>Language, Life &amp; Growth</h3><p>How a new language opens doors to new people, places and possibilities.</p></div>
-        <div class="theme"><div class="ic">🏫</div><h3>Real Japanese School Life</h3><p>School lunch, cleaning time, clubs and a teacher's day, from someone who taught in Japanese public schools.</p></div>
+        <div class="theme"><div class="ic"><img src="img/clay/open-book.png" alt=""></div><h3>Learn Japanese with Daisy</h3><p>Beginner grammar, what Duolingo leaves out, JLPT N5 and natural everyday expressions.</p></div>
+        <div class="theme"><div class="ic"><img src="img/clay/lightbulb.png" alt=""></div><h3>Learn Japanese Smarter</h3><p>Memory, habits, review and motivation, explained through psychology and learning science.</p></div>
+        <div class="theme"><div class="ic"><img src="img/clay/fuji.png" alt=""></div><h3>Japanese Culture &amp; Education</h3><p>Culture, society and schools seen through comparative education, strengths and challenges alike.</p></div>
+        <div class="theme"><div class="ic"><img src="img/clay/sakura.png" alt=""></div><h3>Language, Life &amp; Growth</h3><p>How a new language opens doors to new people, places and possibilities.</p></div>
+        <div class="theme"><div class="ic"><img src="img/clay/school.png" alt=""></div><h3>Real Japanese School Life</h3><p>School lunch, cleaning time, clubs and a teacher's day, from someone who taught in Japanese public schools.</p></div>
       </div>
     </div>
   </section>
@@ -588,6 +568,7 @@ footer .tl{color:var(--pink)}
 const EDGE={"#ffffff":"#59C988","#FDE2EC":"#EA6B9A","#CFEFFC":"#52B8E8","#FFEB91":"#EAB927","#C9F1D6":"#59C988"};
 const FILL={white:"#ffffff",pink:"#FDE2EC",sky:"#CFEFFC",yellow:"#FFEB91",mint:"#C9F1D6"};
 function flower(c){
+  return `<img src="img/clay/${c==='pink'?'sakura':'daisy'}.png" alt="" aria-hidden="true" style="width:100%;height:100%;object-fit:contain">`;
   const f=FILL[c]||c,ed=EDGE[f]||"#59C988";let out="",fill="";
   // one joined silhouette: outline layer underneath, fill layer on top, so the petals read as a single shape
   for(let i=0;i<5;i++){const a=(i*72-90)*Math.PI/180,x=(30+13.5*Math.cos(a)).toFixed(1),y=(30+13.5*Math.sin(a)).toFixed(1);
@@ -597,33 +578,6 @@ function flower(c){
 }
 document.querySelectorAll(".fl[data-fl]").forEach(e=>e.innerHTML=flower(e.dataset.fl));
 
-// ---------- lettering: split heading text into tilted letters (screen readers get the plain text) ----------
-(function(){
-  const cyc=["c-mint","c-sky","c-lav","c-yel","c-pink"];let n=0;
-  document.querySelectorAll(".hero h1, .head h2, .kana-path h3, .kanji-path h3, .gal-head h2").forEach(h=>{
-    if(h.closest(".panel"))return;
-    h.classList.add("fx",h.matches(".hero h1")?"c-pink":cyc[n++%cyc.length]);
-    h.setAttribute("aria-label",h.textContent.replace(/\s+/g," ").trim());
-    let i=0,line=0;
-    const walk=el=>{[...el.childNodes].forEach(nd=>{
-      if(nd.nodeType===1){if(nd.matches(".fl,.cs"))return; if(nd.tagName==="BR"){line++;return;} walk(nd);return;}
-      if(nd.nodeType!==3)return;
-      const frag=document.createDocumentFragment();let word=null;
-      for(const c of nd.textContent){
-        if(c===" "){frag.append(" ");word=null;continue;}
-        if(!word){word=document.createElement("span");word.className="w";frag.append(word);}
-        const sp=document.createElement("span");sp.className="ch";sp.textContent=c;sp.setAttribute("aria-hidden","true");
-        const r=[-4,3,-2,4,-3,2][i%6], y=[0,-2,1,-1,2,-1][i%6];
-        sp.style.cssText=`--r:${r}deg;--y:${y}px;--i:${i}`;word.append(sp);i++;
-      }
-      nd.replaceWith(frag);
-    });};
-    walk(h);
-    // gentle arch on the first line of the hero title
-    if(h.matches(".hero h1")){const first=[];for(const c of h.childNodes){if(c.tagName==="BR")break;if(c.classList&&c.classList.contains("w"))first.push(...c.children);}
-      first.forEach((c,k)=>{const t=(k/(first.length-1))*2-1;c.style.setProperty("--y",(t*t*14-14+"px").replace("--","-"));c.style.setProperty("--r",(t*9)+"deg");});}
-  });
-})();
 
 // ---------- scattered daisies: placed only in empty space, never on top of text, pictures or each other ----------
 const palettes={"bg-mint":["white","pink","sky","yellow"],"bg-cream":["white","pink","mint","sky"],"bg-sky":["white","pink","yellow","mint"],"bg-white":["mint","pink","sky","yellow"]};
@@ -642,6 +596,7 @@ function obstacles(sec,base){
   return out;
 }
 function placeDecos(){
+  return; // kit demo: no random scatter, decorations are placed symmetrically in CSS
   const phone=window.innerWidth<700;
   document.querySelectorAll("section,header.hero,footer").forEach((sec,si)=>{
     sec.querySelectorAll(":scope > .deco").forEach(d=>d.remove());
