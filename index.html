@@ -33,21 +33,21 @@ body{margin:0}[hidden]{display:none!important}
 /* Layout: a pastel notebook in pages — a mint cover page for the mission, then one page per topic. Hand-lettered headings, marker underlines and Daisy's own five-petal mark. Single light look by design. */
 :root{
   color-scheme:light;
-  --mint:#d4ecd9;
-  --mint-2:#e8f5eb;
-  --mint-deep:#8cc5a1;
-  --mint-ink:#3f6e55;
+  --mint:#C9F1D6;
+  --mint-2:#FFFBF0;
+  --mint-deep:#59C988;
+  --mint-ink:#14532D;
   --white:#ffffff;
-  --sky:#dcf1f7;
-  --sky-deep:#8ccbe0;
-  --cream:#fdf8e4;
-  --yellow:#f7e58a;
-  --pink:#ef7fa8;
-  --blush:#f9d3df;
-  --ink:#4c524e;
-  --pencil:#7a7d7b;
-  --line:#e3e9e3;
-  --danger:#c4466b;
+  --sky:#CFEFFC;
+  --sky-deep:#52B8E8;
+  --cream:#FFFBF0;
+  --yellow:#FFEB91;
+  --pink:#EA6B9A;
+  --blush:#FDE2EC;
+  --ink:#222629;
+  --pencil:#3D4852;
+  --line:#E9EBEF;
+  --danger:#831843;
   --hand:"Fredoka", "Arial Rounded MT Bold", "Zen Maru Gothic", sans-serif;
   --hand-ja:"Klee One", "Zen Maru Gothic", sans-serif;
   --body:"Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, sans-serif;
@@ -63,7 +63,7 @@ a{color:var(--mint-ink)}
 :focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:8px}
 img{max-width:100%;display:block}
 .mk{box-shadow:inset 0 -.36em 0 var(--c, var(--yellow));padding:0 2px}
-.mk.p{--c:var(--blush)}.mk.b{--c:#c8e3f5}.mk.g{--c:#cdeed6}
+.mk.p{--c:var(--blush)}.mk.b{--c:#CFEFFC}.mk.g{--c:#C9F1D6}
 
 /* nav */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--white)}
@@ -72,7 +72,7 @@ nav.top .wrap{display:flex;align-items:center;gap:10px 20px;padding-block:10px;f
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--hand);font-weight:700;font-size:21px;color:var(--pink)}
 .brand img{width:44px;height:44px;border-radius:50%;object-fit:cover}
 .brand .w{color:var(--sky-deep);font-size:16px}
-.brand .d{color:#e2b552}
+.brand .d{color:#EAB927}
 .links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
 .links a{text-decoration:none;color:var(--pencil);font-weight:500;font-size:14px;padding:4px 12px;border-radius:999px}
 .links a:hover{color:var(--pink)}
@@ -81,7 +81,7 @@ nav.top .wrap{display:flex;align-items:center;gap:10px 20px;padding-block:10px;f
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:999px;padding:11px 22px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;transition:transform .15s}
 .btn:hover{transform:translateY(-1px)}
-.btn.primary{background:var(--pink);color:var(--white);box-shadow:0 4px 0 #d9638f}
+.btn.primary{background:var(--pink);color:var(--white);box-shadow:0 4px 0 #EA6B9A}
 .btn.ghost{background:var(--white);color:var(--mint-ink);box-shadow:inset 0 0 0 2px var(--mint-deep)}
 .btn.ok{background:var(--mint-deep);color:var(--white)}
 .btn.small{padding:7px 16px;font-size:14px}
@@ -268,7 +268,7 @@ footer .tl{margin-top:8px;font-family:var(--hand);font-weight:700;color:var(--pi
 /* ===== 2026-12 brand palette (proposal) ===== */
 :root{
   --mint:#C9F1D6;--mint-2:#FFFBF0;--mint-deep:#59C988;--mint-ink:#14532D;--mint-spine:#A6E5BD;
-  --sky:#CFEFFC;--sky-deep:#52B8E8;--sky-ink:#0C4A6E;--sky-quiz:#F4FBFF;
+  --sky:#CFEFFC;--sky-deep:#52B8E8;--sky-ink:#0C4A6E;
   --yellow:#FFEB91;--yellow-deep:#EAB927;--yellow-ink:#713F12;
   --pink:#EA6B9A;--pink-fill:#F58BB3;--blush:#FDE2EC;--pink-ink:#831843;
   --lav:#E1D4FF;--lav-deep:#9D7CF6;--lav-ink:#3B1F7A;
@@ -277,10 +277,10 @@ footer .tl{margin-top:8px;font-family:var(--hand);font-weight:700;color:var(--pi
 }
 /* sections: flat pastel tints in turn (no grid, no gradient) */
 .bg-mint,.bg-cream,.bg-white,.bg-sky{background:#fff}
-header.hero,footer.bg-mint{background:#F1FBF4}
-.view section:nth-of-type(odd){background:#F4FBFF}
-.view section:nth-of-type(even){background:#F7F2FF}
-header.hero,section.bg-mint,footer.bg-mint{border-block:10px solid var(--mint)}
+header.hero,footer.bg-mint{background:#C9F1D6}
+.view section:nth-of-type(odd){background:#CFEFFC}
+.view section:nth-of-type(even){background:#E1D4FF}
+header.hero,section.bg-mint,footer.bg-mint{border-block:10px solid var(--mint-spine)}
 header.hero{border-top:0}
 .head h2,.hero h1,.kana-path h3,.kanji-path h3,.dl-top h4,.gal-head h2,.panel h3{color:var(--ink)}
 .mk.b{--c:var(--sky)}.mk.g{--c:var(--mint)}
@@ -322,7 +322,7 @@ footer .tl{color:var(--pink)}
 .llist li:hover,.explore a:hover,a.lesson:hover,.theme:hover,.pillar:hover{transform:translateY(-4px) perspective(700px) rotateX(4deg);box-shadow:0 10px 0 var(--e,var(--mint-deep)),0 22px 30px rgba(34,38,41,.12)}
 .step,.cs,.lesson .watch,.lesson .soon,.dl-card .btn,.links a[aria-current="page"]{box-shadow:0 3px 0 var(--b,var(--mint-deep))}
 .dl-card{box-shadow:0 5px 0 var(--line),0 12px 20px rgba(34,38,41,.06)}
-.head h2,.hero h1,.kana-path h3,.kanji-path h3{text-shadow:0 3px 0 var(--mint),0 6px 0 rgba(89,201,136,.35)}
+.head h2,.hero h1,.kana-path h3,.kanji-path h3{text-shadow:0 3px 0 #fff,0 6px 0 #A6E5BD}
 .deco svg{filter:drop-shadow(0 8px 6px rgba(34,38,41,.16))}
 .portrait{perspective:1000px}
 .portrait .frame{transform:rotateY(-7deg) rotateX(2deg);box-shadow:0 0 0 6px var(--mint),14px 18px 0 var(--mint-spine),0 28px 50px rgba(20,83,45,.18)}
@@ -561,14 +561,15 @@ footer .tl{color:var(--pink)}
 <script>
 (function(){
 // ---------- Daisy mark (original five-petal design) ----------
-const FILL={white:"#ffffff",pink:"#f9c6d6",sky:"#cdeaf5",yellow:"#fbeea6",mint:"#d4ecd9"};
+const EDGE={"#ffffff":"#59C988","#FDE2EC":"#EA6B9A","#CFEFFC":"#52B8E8","#FFEB91":"#EAB927","#C9F1D6":"#59C988"};
+const FILL={white:"#ffffff",pink:"#FDE2EC",sky:"#CFEFFC",yellow:"#FFEB91",mint:"#C9F1D6"};
 function flower(c){
-  const f=FILL[c]||c;let out="",fill="";
+  const f=FILL[c]||c,ed=EDGE[f]||"#59C988";let out="",fill="";
   // one joined silhouette: outline layer underneath, fill layer on top, so the petals read as a single shape
   for(let i=0;i<5;i++){const a=(i*72-90)*Math.PI/180,x=(30+13.5*Math.cos(a)).toFixed(1),y=(30+13.5*Math.sin(a)).toFixed(1);
-    out+=`<circle cx="${x}" cy="${y}" r="13.5" fill="#9aa39d"/>`;fill+=`<circle cx="${x}" cy="${y}" r="12.3" fill="${f}"/>`;}
+    out+=`<circle cx="${x}" cy="${y}" r="13.5" fill="${ed}"/>`;fill+=`<circle cx="${x}" cy="${y}" r="12.3" fill="${f}"/>`;}
   const pet=out+`<circle cx="30" cy="30" r="15" fill="${f}"/>`+fill;
-  return `<svg viewBox="0 0 60 60" aria-hidden="true">${pet}<circle cx="30" cy="30" r="9.5" fill="#f7e58a" stroke="#9aa39d" stroke-width="1.4"/><circle cx="27" cy="27" r="2.4" fill="#ffffff" opacity=".8"/></svg>`;
+  return `<svg viewBox="0 0 60 60" aria-hidden="true">${pet}<circle cx="30" cy="30" r="9.5" fill="#FFEB91" stroke="#EAB927" stroke-width="1.4"/><circle cx="27" cy="27" r="2.4" fill="#ffffff" opacity=".8"/></svg>`;
 }
 document.querySelectorAll(".fl[data-fl]").forEach(e=>e.innerHTML=flower(e.dataset.fl));
 // ---------- scattered daisies: placed only in empty space, never on top of text, pictures or each other ----------
