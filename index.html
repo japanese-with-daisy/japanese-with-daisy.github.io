@@ -27,7 +27,7 @@ if (window.SITE.getConsent() === "granted") window.SITE.loadAnalytics();
 </script>
 <title>Japanese with Daisy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Klee+One:wght@400;600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Playpen+Sans:wght@500;700&family=Klee+One:wght@400;600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
 <style>
 body{margin:0}[hidden]{display:none!important}
 /* Layout: a pastel notebook in pages — a mint cover page for the mission, then one page per topic. Hand-lettered headings, marker underlines and Daisy's own five-petal mark. Single light look by design. */
@@ -264,6 +264,88 @@ footer .promise{font-family:var(--hand);font-size:clamp(19px,2.4vw,25px);color:v
 footer .tl{margin-top:8px;font-family:var(--hand);font-weight:700;color:var(--pink);font-size:19px}
 @media (max-width:600px){footer .wrap{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* ===== 2026-12 brand palette (proposal) ===== */
+:root{
+  --mint:#C9F1D6;--mint-2:#FFFBF0;--mint-deep:#59C988;--mint-ink:#14532D;--mint-spine:#A6E5BD;
+  --sky:#CFEFFC;--sky-deep:#52B8E8;--sky-ink:#0C4A6E;--sky-quiz:#F4FBFF;
+  --yellow:#FFEB91;--yellow-deep:#EAB927;--yellow-ink:#713F12;
+  --pink:#EA6B9A;--pink-fill:#F58BB3;--blush:#FDE2EC;--pink-ink:#831843;
+  --lav:#E1D4FF;--lav-deep:#9D7CF6;--lav-ink:#3B1F7A;
+  --cream:#FFFBF0;--ink:#222629;--pencil:#3D4852;--line:#E9EBEF;
+  --tab:"Playpen Sans","Fredoka",sans-serif;
+  --grid:linear-gradient(var(--line) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/26px 26px,#fff;
+}
+.bg-mint,.bg-cream,.bg-white,.bg-sky{background:var(--grid)}
+.bg-sky{background:var(--sky-quiz)}
+header.hero,section.bg-mint,footer.bg-mint{border-block:10px solid var(--mint)}
+header.hero{border-top:0}
+.head h2,.hero h1,.kana-path h3,.kanji-path h3,.dl-top h4,.gal-head h2,.panel h3{color:var(--ink)}
+.mk.b{--c:var(--sky)}.mk.g{--c:var(--mint)}
+.links a[aria-current="page"]{background:var(--mint);color:var(--mint-ink);box-shadow:inset 0 0 0 2px var(--mint-deep)}
+/* cream cards, edges in the 5-colour cycle */
+.pillar,.theme,.llist li,.lesson,.explore a,.track,.dl,.promise-card,.empty{background:var(--cream);border:2px solid var(--e,var(--mint-deep));border-left-width:8px;box-shadow:none}
+.dl{border-left-width:2px}
+.pillar:nth-child(5n+1),.theme:nth-child(5n+1),.llist li:nth-child(5n+1),.lesson:nth-child(5n+1),.explore a:nth-child(5n+1){--e:var(--mint-deep)}
+.pillar:nth-child(5n+2),.theme:nth-child(5n+2),.llist li:nth-child(5n+2),.lesson:nth-child(5n+2),.explore a:nth-child(5n+2){--e:var(--sky-deep)}
+.pillar:nth-child(5n+3),.theme:nth-child(5n+3),.llist li:nth-child(5n+3),.lesson:nth-child(5n+3),.explore a:nth-child(5n+3){--e:var(--yellow-deep)}
+.pillar:nth-child(5n+4),.theme:nth-child(5n+4),.llist li:nth-child(5n+4),.lesson:nth-child(5n+4),.explore a:nth-child(5n+4){--e:var(--pink)}
+.pillar:nth-child(5n),.theme:nth-child(5n),.llist li:nth-child(5n),.lesson:nth-child(5n),.explore a:nth-child(5n){--e:var(--lav-deep)}
+.promise-card{--e:var(--yellow-deep);border-style:dashed;border-left-style:solid}
+/* tabs and badges: fill / clear edge / dark text, in Playpen Sans */
+.step,.cs,.lesson .watch,.lesson .soon,.dl-card .btn,.track .lvl,.llist a::before{font-family:var(--tab);font-weight:700;border:2px solid var(--b);background:var(--f);color:var(--t)}
+.step{--f:var(--mint);--b:var(--mint-deep);--t:var(--mint-ink)}
+.cs,.lesson .soon{--f:var(--lav);--b:var(--lav-deep);--t:var(--lav-ink)}
+.lesson .watch,.llist a::before{--f:var(--blush);--b:var(--pink);--t:var(--pink-ink)}
+.dl-card .btn{--f:var(--mint);--b:var(--mint-deep);--t:var(--mint-ink)}
+.dl-card .btn.alt{--f:var(--blush);--b:var(--pink);--t:var(--pink-ink);background:var(--f);color:var(--t)}
+.llist .n,.lesson .n{font-family:var(--tab);font-weight:700;color:var(--pencil)}
+.llist .soon{font-family:var(--tab);color:var(--lav-ink)}
+.lesson .k{color:var(--ink)}
+.llist a{text-decoration-color:var(--pink)}
+.dl-card{background:#fff;border:2px solid var(--line)}
+.fact .ic{font-family:var(--tab)}
+.btn.primary{background:var(--pink-fill);color:var(--pink-ink);box-shadow:0 4px 0 var(--pink)}
+.btn.ghost{color:var(--mint-ink);box-shadow:inset 0 0 0 2px var(--mint-deep)}
+a,.yt-all{color:var(--mint-ink)}
+.portrait .frame{border-color:#fff;box-shadow:0 0 0 6px var(--mint),0 18px 40px rgba(20,83,45,.14)}
+.bubble{color:var(--pink-ink);border:2px solid var(--pink)}
+.brand{color:var(--pink)}.brand .w{color:var(--sky-deep)}.brand .d{color:var(--yellow-deep)}
+footer .tl{color:var(--pink)}
+.cookie-banner{border-color:var(--pink)}
+
+/* ===== 3D layer (proposal) ===== */
+.pillar,.theme,.llist li,.lesson,.explore a,.track,.promise-card{box-shadow:0 6px 0 var(--e,var(--mint-deep)),0 14px 24px rgba(34,38,41,.08);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.dl{box-shadow:0 8px 0 var(--mint-deep),0 18px 30px rgba(34,38,41,.08)}
+.llist li:hover,.explore a:hover,a.lesson:hover,.theme:hover,.pillar:hover{transform:translateY(-4px) perspective(700px) rotateX(4deg);box-shadow:0 10px 0 var(--e,var(--mint-deep)),0 22px 30px rgba(34,38,41,.12)}
+.step,.cs,.lesson .watch,.lesson .soon,.dl-card .btn,.links a[aria-current="page"]{box-shadow:0 3px 0 var(--b,var(--mint-deep))}
+.dl-card{box-shadow:0 5px 0 var(--line),0 12px 20px rgba(34,38,41,.06)}
+.head h2,.hero h1,.kana-path h3,.kanji-path h3{text-shadow:0 3px 0 var(--mint),0 6px 0 rgba(89,201,136,.35)}
+.deco svg{filter:drop-shadow(0 8px 6px rgba(34,38,41,.16))}
+.deco{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7),transparent 45%);border-radius:50%}
+.portrait{perspective:1000px}
+.portrait .frame{transform:rotateY(-7deg) rotateX(2deg);box-shadow:0 0 0 6px var(--mint),14px 18px 0 var(--mint-spine),0 28px 50px rgba(20,83,45,.18)}
+.badge,.bubble{box-shadow:0 5px 0 var(--pink),0 12px 20px rgba(0,0,0,.1)}
+.badge{box-shadow:0 5px 0 var(--mint-deep),0 12px 20px rgba(0,0,0,.12)}
+@media (prefers-reduced-motion:no-preference){.deco svg{animation:float3d 6s ease-in-out infinite}.deco:nth-child(2n) svg{animation-delay:-3s}}
+@keyframes float3d{50%{transform:translateY(-8px) rotate(10deg)}}
+@media (hover:none){.llist li:hover,.explore a:hover,a.lesson:hover,.theme:hover,.pillar:hover{transform:none}}
+
+/* videos tab + page (proposal) */
+.links a.nav-video{font-family:var(--tab);font-weight:700;color:var(--pink-ink);background:var(--blush);box-shadow:inset 0 0 0 2px var(--pink),0 3px 0 var(--pink);margin-left:6px}
+.links a.nav-video:hover{color:var(--pink-ink);transform:translateY(-1px)}
+.links a.nav-video[aria-current="page"]{background:var(--pink-fill)}
+.sns{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.sns-card{--e:var(--pink);display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;background:var(--cream);border:2px solid var(--e);border-radius:26px;padding:26px;text-decoration:none;color:var(--ink);box-shadow:0 8px 0 var(--e),0 20px 30px rgba(34,38,41,.1);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.sns-card.tt{--e:var(--lav-deep)}
+.sns-card:hover{transform:translateY(-4px) perspective(700px) rotateX(4deg)}
+.sns-ic{grid-row:span 2;width:72px;height:72px;border-radius:22px;display:grid;place-items:center;font-size:30px;color:#fff;background:var(--e);box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.sns-card b{display:block;font-family:var(--hand);font-size:28px}
+.sns-card small{color:var(--pencil);font-size:14px}
+.sns-card .go{font-family:var(--tab);font-weight:700;color:var(--pink-ink)}
+.sns-card.tt .go{color:var(--lav-ink)}
+@media (max-width:760px){.sns{grid-template-columns:1fr}}
+@media (max-width:700px){.links a.nav-video{order:-1;margin-left:0}}
 </style>
 
 </head>
@@ -272,7 +354,7 @@ footer .tl{margin-top:8px;font-family:var(--hand);font-weight:700;color:var(--pi
   <div class="wrap">
     <a class="brand" href="#home"><img src="img/logo.jpg" alt="">Japanese <span class="w">with</span> <span class="d">Daisy</span></a>
     <div class="links">
-      <a href="#home" data-link="home">Home</a><a href="#about" data-link="about">About me</a><a href="#themes" data-link="themes">Themes</a><a href="#curriculum" data-link="curriculum">Curriculum</a><a href="#gallery" data-link="gallery">Art gallery</a>
+      <a href="#home" data-link="home">Home</a><a href="#about" data-link="about">About me</a><a href="#themes" data-link="themes">Themes</a><a href="#curriculum" data-link="curriculum">Curriculum</a><a href="#gallery" data-link="gallery">Art gallery</a><a class="nav-video" href="#videos" data-link="videos">▶ Videos</a>
     </div>
   </div>
 </nav>
@@ -403,6 +485,26 @@ footer .tl{margin-top:8px;font-family:var(--hand);font-weight:700;color:var(--pi
 </div>
 
 <!-- GALLERY + DRAW -->
+<!-- VIDEOS -->
+<div class="view" data-view="videos" hidden>
+  <section class="bg-white">
+    <div class="wrap">
+      <div class="head"><h2>Watch &amp; learn</h2><p class="ja">動画でいっしょに日本語を学ぼう</p></div>
+      <div class="sns">
+        <a class="sns-card yt" href="https://www.youtube.com/@Japanese_with_Daisy" target="_blank" rel="noopener">
+          <span class="sns-ic" aria-hidden="true">▶</span>
+          <span><b>YouTube</b><small>Hiragana, katakana and kanji lessons, step by step</small></span>
+          <span class="go">Watch on YouTube →</span>
+        </a>
+        <a class="sns-card tt" href="#videos" aria-disabled="true">
+          <span class="sns-ic" aria-hidden="true">♪</span>
+          <span><b>TikTok</b><small>Short daily Japanese in under a minute</small></span>
+          <span class="go">Coming Soon</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
 <div class="view" data-view="gallery" hidden>
   <section class="bg-sky">
     <div class="wrap">
