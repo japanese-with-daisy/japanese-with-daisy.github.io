@@ -27,3 +27,12 @@ window.SITE = {
 3. GitHubに保存すると、数分でサイトに反映されます。
 
 本人の許可がない名前・顔写真は載せないでください。
+
+
+## Cinematic redesign (2026-12-08)
+
+`css/site.css` contains the responsive styles; `js/site.js` contains hash navigation, the existing lesson lists and gallery rendering. Home, About, Themes, Curriculum and Art gallery remain available at their existing hash URLs. `#curriculum/downloads` opens the actual download section.
+
+Run locally with `python3 -m http.server 8765`. No build step is required. Fonts are self-hosted in `fonts/` with their SIL OFL notices. New room images and the publicity-photo derivative are in `img/cinematic/`; source portraits remain unchanged.
+
+The classroom chair is very pale lavender; the study paint is a softer mint. Keep the study lighting fixed when changing paint colors. The primary call to action is “Download free PDFs.”
