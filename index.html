@@ -27,7 +27,7 @@ if (window.SITE.getConsent() === "granted") window.SITE.loadAnalytics();
 </script>
 <title>Japanese with Daisy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Gochi+Hand&family=Klee+One:wght@400;600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@400;500;600;700;800&family=Nunito:wght@400;600;700&family=Gochi+Hand&family=Klee+One:wght@400;600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
 <style>
 body{margin:0}[hidden]{display:none!important}
 /* Layout: a pastel notebook in pages — a mint cover page for the mission, then one page per topic. Hand-lettered headings, marker underlines and Daisy's own five-petal mark. Single light look by design. */
@@ -352,6 +352,26 @@ footer .tl{color:var(--pink)}
 /* accent font (Gochi Hand), used sparingly */
 .promise-card .t,footer .tl,.sns-card .go{font-family:var(--accent);font-weight:400;letter-spacing:.01em}
 .promise-card .t{font-size:28px}footer .tl{font-size:23px}.sns-card .go{font-size:21px}
+
+/* lettering: extra bold, double outline, offset flat shadow, bouncing letters (no gradient) */
+.fx{--f:#59C988;--o:#14532D;--sh:#FFEB91;font-family:var(--tab)!important;font-weight:800!important;color:var(--f)!important;
+  -webkit-text-stroke:9px #fff;paint-order:stroke fill;letter-spacing:.01em;
+  text-shadow:0 0 0 var(--o),2.5px 0 0 var(--o),-2.5px 0 0 var(--o),0 2.5px 0 var(--o),0 -2.5px 0 var(--o),2px 2px 0 var(--o),-2px 2px 0 var(--o),2px -2px 0 var(--o),-2px -2px 0 var(--o),7px 7px 0 var(--sh)!important}
+.fx .mk{box-shadow:none;padding:0}
+.hero h1.fx .name{color:inherit}
+.fx .cs{text-shadow:none!important;-webkit-text-stroke:0;font-weight:700}
+.hero h1.fx{font-size:clamp(40px,5.6vw,70px)}
+.fx .w{white-space:nowrap;display:inline-block}
+.fx .ch{display:inline-block;transform:translateY(var(--y,0)) rotate(var(--r,0deg))}
+.fx .fl{-webkit-text-stroke:0}
+.fx.c-pink{--f:#EA6B9A;--o:#831843;--sh:#FFEB91}
+.fx.c-sky{--f:#52B8E8;--o:#0C4A6E;--sh:#FFEB91}
+.fx.c-yel{--f:#EAB927;--o:#713F12;--sh:#F58BB3}
+.fx.c-lav{--f:#9D7CF6;--o:#3B1F7A;--sh:#FFEB91}
+.hero h1.fx{-webkit-text-stroke:12px #fff;line-height:1.2}
+.kana-path h3.fx,.kanji-path h3.fx{-webkit-text-stroke:7px #fff}
+@media (prefers-reduced-motion:no-preference){.fx:hover .ch{animation:hop .5s cubic-bezier(.3,1.6,.5,1) calc(var(--i)*25ms)}}
+@keyframes hop{40%{transform:translateY(calc(var(--y,0px) - 6px)) rotate(var(--r,0deg))}}
 </style>
 
 </head>
@@ -576,6 +596,35 @@ function flower(c){
   return `<svg viewBox="0 0 60 60" aria-hidden="true">${pet}<circle cx="30" cy="30" r="9.5" fill="#FFEB91" stroke="#EAB927" stroke-width="1.4"/><circle cx="27" cy="27" r="2.4" fill="#ffffff" opacity=".8"/></svg>`;
 }
 document.querySelectorAll(".fl[data-fl]").forEach(e=>e.innerHTML=flower(e.dataset.fl));
+
+// ---------- lettering: split heading text into tilted letters (screen readers get the plain text) ----------
+(function(){
+  const cyc=["c-mint","c-sky","c-lav","c-yel","c-pink"];let n=0;
+  document.querySelectorAll(".hero h1, .head h2, .kana-path h3, .kanji-path h3, .gal-head h2").forEach(h=>{
+    if(h.closest(".panel"))return;
+    h.classList.add("fx",h.matches(".hero h1")?"c-pink":cyc[n++%cyc.length]);
+    h.setAttribute("aria-label",h.textContent.replace(/\s+/g," ").trim());
+    let i=0,line=0;
+    const walk=el=>{[...el.childNodes].forEach(nd=>{
+      if(nd.nodeType===1){if(nd.matches(".fl,.cs"))return; if(nd.tagName==="BR"){line++;return;} walk(nd);return;}
+      if(nd.nodeType!==3)return;
+      const frag=document.createDocumentFragment();let word=null;
+      for(const c of nd.textContent){
+        if(c===" "){frag.append(" ");word=null;continue;}
+        if(!word){word=document.createElement("span");word.className="w";frag.append(word);}
+        const sp=document.createElement("span");sp.className="ch";sp.textContent=c;sp.setAttribute("aria-hidden","true");
+        const r=[-4,3,-2,4,-3,2][i%6], y=[0,-2,1,-1,2,-1][i%6];
+        sp.style.cssText=`--r:${r}deg;--y:${y}px;--i:${i}`;word.append(sp);i++;
+      }
+      nd.replaceWith(frag);
+    });};
+    walk(h);
+    // gentle arch on the first line of the hero title
+    if(h.matches(".hero h1")){const first=[];for(const c of h.childNodes){if(c.tagName==="BR")break;if(c.classList&&c.classList.contains("w"))first.push(...c.children);}
+      first.forEach((c,k)=>{const t=(k/(first.length-1))*2-1;c.style.setProperty("--y",(t*t*14-14+"px").replace("--","-"));c.style.setProperty("--r",(t*9)+"deg");});}
+  });
+})();
+
 // ---------- scattered daisies: placed only in empty space, never on top of text, pictures or each other ----------
 const palettes={"bg-mint":["white","pink","sky","yellow"],"bg-cream":["white","pink","mint","sky"],"bg-sky":["white","pink","yellow","mint"],"bg-white":["mint","pink","sky","yellow"]};
 const GAP_CONTENT=10, GAP_FLOWER=8;
