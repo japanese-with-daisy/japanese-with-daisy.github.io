@@ -27,7 +27,7 @@ if (window.SITE.getConsent() === "granted") window.SITE.loadAnalytics();
 </script>
 <title>Japanese with Daisy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Playpen+Sans:wght@500;700&family=Klee+One:wght@400;600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Gochi+Hand&family=Klee+One:wght@400;600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
 <style>
 body{margin:0}[hidden]{display:none!important}
 /* Layout: a pastel notebook in pages — a mint cover page for the mission, then one page per topic. Hand-lettered headings, marker underlines and Daisy's own five-petal mark. Single light look by design. */
@@ -48,9 +48,9 @@ body{margin:0}[hidden]{display:none!important}
   --pencil:#3D4852;
   --line:#E9EBEF;
   --danger:#831843;
-  --hand:"Fredoka", "Arial Rounded MT Bold", "Zen Maru Gothic", sans-serif;
+  --hand:"Playpen Sans", "Zen Maru Gothic", sans-serif;
   --hand-ja:"Klee One", "Zen Maru Gothic", sans-serif;
-  --body:"Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+  --body:"Nunito", "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, sans-serif;
   --sparkle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' opacity='.85'%3E%3Cpath d='M30 20v16M22 28h16M24 22l12 12M36 22L24 34'/%3E%3Cpath d='M160 70v12M154 76h12'/%3E%3Cpath d='M90 170v16M82 178h16M84 172l12 12M96 172l-12 12'/%3E%3Cpath d='M195 175v10M190 180h10'/%3E%3Ccircle cx='120' cy='30' r='4'/%3E%3Ccircle cx='60' cy='110' r='3.5'/%3E%3Ccircle cx='190' cy='120' r='4'/%3E%3Ccircle cx='20' cy='190' r='3'/%3E%3Ccircle cx='140' cy='205' r='3'/%3E%3C/g%3E%3C/svg%3E");
 }
 *{box-sizing:border-box}
@@ -273,7 +273,7 @@ footer .tl{margin-top:8px;font-family:var(--hand);font-weight:700;color:var(--pi
   --pink:#EA6B9A;--pink-fill:#F58BB3;--blush:#FDE2EC;--pink-ink:#831843;
   --lav:#E1D4FF;--lav-deep:#9D7CF6;--lav-ink:#3B1F7A;
   --cream:#FFFBF0;--ink:#222629;--pencil:#3D4852;--line:#E9EBEF;
-  --tab:"Playpen Sans","Fredoka",sans-serif;
+  --tab:"Playpen Sans",sans-serif;--accent:"Gochi Hand","Playpen Sans",cursive;
 }
 /* sections: flat pastel tints in turn (no grid, no gradient) */
 .bg-mint,.bg-cream,.bg-white,.bg-sky{background:#fff}
@@ -348,6 +348,10 @@ footer .tl{color:var(--pink)}
 @media (max-width:760px){.sns{grid-template-columns:1fr}}
 @media (max-width:700px){.links a.nav-video{order:-1;margin-left:0}}
 
+
+/* accent font (Gochi Hand), used sparingly */
+.promise-card .t,footer .tl,.sns-card .go{font-family:var(--accent);font-weight:400;letter-spacing:.01em}
+.promise-card .t{font-size:28px}footer .tl{font-size:23px}.sns-card .go{font-size:21px}
 </style>
 
 </head>
