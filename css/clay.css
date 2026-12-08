@@ -1,0 +1,112 @@
+/* Shared sculpted-clay material. Text, photographs and room lighting stay intact. */
+:root {
+  --clay-edge:#bad9c9;
+  --clay-shade:#a9c7b84d;
+}
+* {
+  --clay-surface:inset 3px 4px 6px #ffffffd9,inset -3px -5px 8px var(--clay-shade),0 5px 0 var(--clay-edge),0 9px 12px #29463a12;
+  --clay-button:inset 2px 3px 4px #ffffffa6,inset -2px -4px 6px var(--clay-shade),0 5px 0 var(--clay-edge),0 8px 10px #29463a14;
+}
+/* Rounded, opaque clay surfaces replace the former paper outlines. */
+:is(.chapter,.about-stage .chapter,.chapter-set .chapter,.section-title h2,.theme-card.theme-1,.theme-card.theme-2,.theme-card.theme-3,.mission-entry,.paper,.letter-note,.academic-note,.welcome-note,.dl-card,.study-tabs>a,.lesson,.lesson.is-soon,.field-note,.panel,.consent,.cookie-banner,.art) {
+  border:1px solid #ffffffb3;
+  outline:0;
+  border-radius:24px;
+  box-shadow:var(--clay-surface);
+}
+.chapter,.about-stage .chapter,.chapter-set .chapter {border-radius:29px}
+.chapter::after,.about-stage .chapter::after,.chapter-set .chapter::after {
+  inset:11px;border:3px solid #d7e8de;border-radius:20px;
+  box-shadow:inset 1px 2px 3px #a6c3b755,1px 2px 1px #fff;
+}
+.chapter h1,.section-title h2 {text-shadow:0 1px 0 #fff}
+.themes-set .chapter {--clay-edge:#e9b4a6;--clay-shade:#de9a854d}
+.themes-set .chapter::after {border-color:#ffe3d7}
+.section-title h2 {border-radius:18px;padding:14px 26px}
+.section-title>span,.chapter .eyebrow::after {
+  height:5px;border-radius:8px;background:#b4dcc8;
+  box-shadow:inset 0 2px 2px #ffffffbb,0 2px 0 #97c3ad;
+}
+/* Tactile navigation and controls, with a short same-color clay edge. */
+.links a,.menu-toggle,.btn,.watch,.yt-all,.dl-card .btn,.pair .alt {
+  border:1px solid #ffffff80;border-radius:17px;
+  box-shadow:var(--clay-button);
+}
+.links a[aria-current=page],.links .nav-video,.btn.pink,.btn.primary,.dl-card .btn,.watch {
+  --clay-edge:#d47c9c;--clay-shade:#d16c9559;
+  background:var(--pink);box-shadow:var(--clay-button);
+}
+.pair .alt {--clay-edge:#a6cfb8;--clay-shade:#8ebfa64d;background:var(--mint);color:var(--ink)}
+.top {border:0;box-shadow:inset 0 -4px 5px #bbddcb66,0 5px 0 #c2e2d1,0 8px 10px #29463a12}
+.btn:active,.watch:active,.yt-all:active,.links a:active {transform:translateY(3px);box-shadow:inset 1px 2px 4px #ffffff80,0 2px 0 var(--clay-edge)}
+/* Clay panels and small sculpted labels throughout all five pages. */
+.theme-card {padding:7px;border-width:0}
+.theme-card>.room {border-radius:18px 18px 10px 10px;box-shadow:0 3px 5px #29463a14}
+.theme-card.theme-2,.mission-entry:nth-child(2),.teaching-philosophy,.theme-2,.study-tabs>a:nth-child(2),.consent {--clay-edge:#e7b59e;--clay-shade:#dca78c4d}
+.theme-card.theme-3,.mission-entry:nth-child(3),.paper:nth-child(2),.theme-3,.gallery-content {--clay-edge:#aecfde;--clay-shade:#8ebbd04d}
+.paper:nth-child(3),.step,.soon,.lesson.is-soon,.study-tabs>a:nth-child(3) {--clay-edge:#cebee7;--clay-shade:#b8a3d34d}
+.mission-entry,.paper,.letter-note {padding-top:23px;padding-bottom:30px}
+.archive-label {display:inline-block;padding:5px 12px;background:#fffefa;border-radius:10px;box-shadow:inset 1px 2px 3px #fff,0 3px 0 var(--clay-edge);line-height:1.4}
+.number,.theme-2 .number,.theme-3 .number,.step,.soon,.note-seal {
+  border:1px solid #ffffff99;border-radius:12px;box-shadow:var(--clay-button);
+}
+.note-seal {border-radius:50%;background:#ffe0e9;--clay-edge:#ddb1c2;--clay-shade:#d3a1b84d}
+.welcome-note,.academic-note {border-block-width:1px}
+.explore-directory {border:0;gap:22px 28px}
+.explore-directory>a {border:1px solid #ffffffb3;border-radius:20px;padding:18px;background:var(--mint);box-shadow:var(--clay-surface)}
+.explore-directory>a:nth-child(2){background:var(--peach);--clay-edge:#e7b59e;--clay-shade:#dca78c4d}
+.explore-directory>a:nth-child(3){background:var(--sky);--clay-edge:#aecfde;--clay-shade:#8ebbd04d}
+.explore-directory>a:nth-child(4){background:var(--lav);--clay-edge:#cebee7;--clay-shade:#b8a3d34d}
+.explore-directory b {border-radius:50%;background:#fffefa;min-width:34px;text-align:center;box-shadow:var(--clay-button)}
+/* Image frames are molded clay; the images themselves are unfiltered. */
+.about-portrait,.portrait-frame {border:11px solid #fffaf0;border-radius:115px 115px 22px 22px;box-shadow:var(--clay-surface);--clay-edge:#e7b59e;--clay-shade:#dca78c4d}
+.about-portrait img {border-radius:104px 104px 10px 10px}
+.room-frame,.theme-2 .room-frame,.theme-3 .room-frame {border:11px solid #fffefa;box-shadow:var(--clay-surface)}
+.room-frame{border-radius:140px 140px 24px 24px}
+.theme-2 .room-frame,.theme-3 .room-frame {border-radius:24px}
+.field-note {padding:19px;background:#fffefae6;margin-block:23px}
+.dl-card>img,.dl-vocab .dl-card>img {border-radius:15px;box-shadow:inset 0 3px 6px #8ebfa64d}
+.study-tabs {border:0;gap:18px}
+.study-tabs>a {border-radius:22px}
+.study-tabs .tab-action {padding:8px 12px;background:#fffefa;border:0;border-radius:12px;box-shadow:var(--clay-button)}
+.llist {border:0;background:transparent;overflow:visible;border-radius:0;display:grid;gap:16px}
+.llist li,.llist li:last-child {background:#fffefa;border:1px solid #ffffffb3;border-radius:20px;box-shadow:var(--clay-surface)}
+.llist li:nth-child(even) {background:var(--mint)}
+.llist li>a {padding:9px 14px;border-radius:13px;background:var(--pink);color:#542239;box-shadow:var(--clay-button);--clay-edge:#d47c9c;--clay-shade:#d16c9559;width:fit-content}
+.kgrid{gap:25px}
+.empty-frame,.empty-frame:nth-child(2),.empty-frame:nth-child(3) {
+  border-width:15px;border-radius:26px;outline:0;box-shadow:var(--clay-surface),inset 0 4px 8px #3440471a;
+}
+.empty-frame {--clay-edge:#dfa6bb;--clay-shade:#d494ae4d}
+.empty-frame:nth-child(2) {border-radius:45% 45% 26px 26px;--clay-edge:#e7b59e;--clay-shade:#dca78c4d}
+.empty-frame:nth-child(3) {--clay-edge:#cebee7;--clay-shade:#b8a3d34d}
+.gallery-shelf {border-bottom:12px solid #bedfce;border-radius:12px;box-shadow:0 5px 0 #9dc7b2}
+.mission-ribbon,.mission-section,.teaching-philosophy,.theme-section,.gallery-content,footer {
+  border-block:0;box-shadow:inset 0 5px 6px #ffffffb3,inset 0 -5px 7px #b1d4c333;
+}
+.footer-links a,.cookie-link {padding:7px 14px;border:1px solid #ffffff80;border-radius:12px;background:#fffefa;box-shadow:var(--clay-button);width:fit-content}
+/* Learning glyphs remain real Klee text, placed onto the new blank clay tiles. */
+.clay-letter {position:relative;display:block;flex:none}
+.clay-letter img{width:100%;height:100%;object-fit:contain}
+.clay-letter>span{position:absolute;inset:0;display:grid;place-items:center;font:600 2.2em/1 Klee,sans-serif;color:var(--ink);text-shadow:0 1px 0 #fff;transform:translateY(-3%)}
+@media(max-width:700px) {
+ .section-title h2{padding:12px 18px;border-radius:16px}
+ .theme-card{padding:6px;border-radius:23px}
+ .theme-card>.room{border-radius:17px 17px 9px 9px}
+ .mission-entry{padding:24px 20px}
+ .explore-directory>a{padding:16px 12px}
+ .explore-directory{gap:20px}
+ .field-note{padding:16px 13px}
+ .study-tabs>a{padding:18px 12px}
+ .clay-letter>span{font-size:1.6em}
+ .room-frame,.theme-2 .room-frame,.theme-3 .room-frame{border-width:9px}
+ .paper,.letter-note{border-radius:22px}
+ .footer-links{gap:14px}
+}
+@media(max-width:360px){.mission-entry{padding:23px 16px}.explore-directory>a{gap:10px}.explore-directory b{min-width:28px}.field-note{grid-template-columns:40px 1fr;gap:9px}.field-note .clay-charm{width:40px}}
+/* The three topic colors lead; lavender remains a small accessory color. */
+.paper:nth-child(2){background:var(--peach);--clay-edge:#e7b59e;--clay-shade:#dca78c4d}
+.paper:nth-child(3),.study-tabs>a:nth-child(3){background:var(--sky);--clay-edge:#aecfde;--clay-shade:#8ebbd04d}
+.explore-directory>a>.clay-letter{flex:none;display:block}
+.clay-letter>span[lang]{font-size:36px}
+@media(max-width:700px){.clay-letter>span[lang]{font-size:29px}}
