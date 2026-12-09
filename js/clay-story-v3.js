@@ -2,7 +2,7 @@
 (() => {
   const root='img/clay-story/';
   const q=s=>{const el=document.querySelector(s);if(!el)throw new Error('Clay placement missing: '+s);return el;};
-  function art(name){const img=document.createElement('img');img.src=root+name+'.webp';img.alt='';img.className='story-clay';img.width=160;img.height=160;img.setAttribute('aria-hidden','true');img.dataset.clayStory=name;return img;}
+  function art(name){const img=document.createElement('img');img.src=root+name+'.webp';img.alt='';img.className='story-clay';img.width=160;img.height=160;img.loading='lazy';img.decoding='async';img.setAttribute('aria-hidden','true');img.dataset.clayStory=name;return img;}
   function replace(selector,name){const old=q(selector);const img=art(name);img.className=old.className+' story-clay';old.replaceWith(img);return img;}
   function rack(selector,names,position='prepend'){const row=document.createElement('div');row.className='story-clay-rack';row.setAttribute('aria-hidden','true');names.forEach(n=>row.append(art(n)));q(selector)[position](row);return row;}
   replace('.resource-charm','printer');
@@ -48,7 +48,7 @@
       for(const host of view.querySelectorAll(selector)){
         host.classList.add('daisy-flower-host');
         for(let i=0;i<count;i++){
-          const img=document.createElement('img');img.src='img/clay/clay_brand_daisy_'+colors[n%colors.length]+'.png';img.alt='';img.setAttribute('aria-hidden','true');img.className='scattered-daisy daisy-corner-'+i;img.width=42;img.height=42;img.style.setProperty('--flower-rotation',((n*29)%55-27)+'deg');img.style.setProperty('--flower-size',(n%3===0?42:34)+'px');host.append(img);n++;
+          const img=document.createElement('img');img.src='img/clay/clay_brand_daisy_'+colors[n%colors.length]+'.webp';img.alt='';img.setAttribute('aria-hidden','true');img.className='scattered-daisy daisy-corner-'+i;img.width=42;img.height=42;img.loading=page==='home'&&host.classList.contains('home-title')?'eager':'lazy';img.decoding='async';img.style.setProperty('--flower-rotation',((n*29)%55-27)+'deg');img.style.setProperty('--flower-size',(n%3===0?42:34)+'px');host.append(img);n++;
         }
       }
     }
