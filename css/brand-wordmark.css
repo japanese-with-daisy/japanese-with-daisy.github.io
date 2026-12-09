@@ -1,0 +1,17 @@
+/* Approved one-line clay wordmark; navy default. */
+.chapter-demo .top .brand.clay-wordmark{display:flex;width:min(660px,100%);max-width:100%;min-width:0;min-height:44px;padding:0;line-height:0;gap:0;flex-shrink:1}
+.chapter-demo .top .brand.clay-wordmark img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+@media(max-width:700px){
+ .chapter-demo .top .brand.clay-wordmark{width:min(440px,calc(100% - 94px));flex:1 1 0;min-width:0;min-height:45px}
+ .chapter-demo .top .brand.clay-wordmark img{width:100%;height:auto}
+}
+
+/* Home sign: physical clay letter images, original semantic text retained. */
+.clay-text-source{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.site-demo .home-title.clay-lettered-sign{align-items:center;padding-top:24px;padding-bottom:24px;gap:4px}
+.site-demo .home-title.clay-lettered-sign .eyebrow,.site-demo .home-title.clay-lettered-sign h1,.site-demo .home-title.clay-lettered-sign p{position:relative;display:block;margin:0;line-height:0;max-width:100%;flex-shrink:0}
+.site-demo .home-title.clay-lettered-sign .eyebrow{width:100px}
+.site-demo .home-title.clay-lettered-sign h1{width:480px}
+.site-demo .home-title.clay-lettered-sign p{width:230px;max-width:76%}
+.site-demo .home-title.clay-lettered-sign .sign-clay-text{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+@media(max-width:700px){.site-demo .home-title.clay-lettered-sign{gap:8px}.site-demo .home-title.clay-lettered-sign .eyebrow{width:105px}}
