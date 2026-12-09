@@ -11,3 +11,5 @@
 - `img/cinematic/*-props.png`: earlier generated groups retained as historical assets; current pages use the simpler new `img/clay/` objects instead. Room photographs and publicity photographs retain their previous files and lighting.
 
 Generation prompts and original image masters are retained in the private project design archive, outside the published site.
+
+- `img/clay-ui/*.png`: five original transparent matte-clay slabs (mint, peach, sky, lavender, butter) generated with the built-in image_gen tool for the approved colorful redesign. CSS nine-slice rendering preserves their rounded edges and material; all visible text remains HTML. Source references are the previously generated clay bowl and book. Prompt records and masters are retained in the private project archive.
