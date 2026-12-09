@@ -1,0 +1,51 @@
+/* Review-only compact home. Reuses approved original photographs and room. */
+.chapter-demo .top{padding-top:12px}
+.chapter-demo .nav-wrap{gap:6px;min-height:132px;padding-bottom:12px}
+.chapter-demo .top .brand.clay-wordmark{width:min(530px,100%)}
+.chapter-demo .links a{display:flex;align-items:center;justify-content:center;padding:12px 8px 13px;min-height:61px}
+.chapter-demo .links a .nav-script-clay{position:relative;z-index:1;height:34px;width:auto;max-width:100%;object-fit:contain;display:block}
+.site-demo .hero-stage.home-zoom{max-width:960px;width:100%;aspect-ratio:2;height:auto;margin:0 auto}
+.home-zoom .zoom-world{width:100%;left:0;top:-26%}
+.home-zoom .zoom-person{top:38.8%;bottom:22.2%}
+.home-zoom .zoom-person img{width:28.645833%}
+.site-demo .home-zoom .home-title.clay-lettered-sign{top:1%;width:56%;aspect-ratio:4.6;padding:1% 4%;gap:2%;}
+.site-demo .home-zoom .home-title.clay-lettered-sign h1{width:90%}
+.site-demo .home-zoom .home-title.clay-lettered-sign p{width:46%}
+.site-demo .home-zoom .home-title .story-flower{max-width:40px;max-height:40px}
+@media(max-width:1000px) and (min-width:701px){
+ .chapter-demo .links a .nav-script-clay{height:30px}
+}
+@media(max-width:700px){
+ .chapter-demo .top{padding-top:10px}
+ .chapter-demo .nav-wrap{min-height:65px;gap:9px;padding-bottom:10px}
+ .chapter-demo .top .brand.clay-wordmark{width:min(440px,calc(100% - 94px))}
+ .chapter-demo .links a .nav-script-clay{height:29px}
+ .site-demo .hero-stage.home-zoom{aspect-ratio:390/350}
+ .home-zoom .zoom-world{width:190%;left:-45%;top:-32%}
+ .home-zoom .zoom-person img{width:28.645833%}
+ .site-demo .home-zoom .home-title.clay-lettered-sign{top:1.5%;width:94%;aspect-ratio:4.5;padding:2% 6%;gap:2%}
+ .site-demo .home-zoom .home-title.clay-lettered-sign p{width:54%}
+}
+
+/* Upright logo-matched generated clay lettering. Original pixels preserved; CSS excludes transparent margins. */
+.chapter-demo .links a{--nav-clay-cap:24px}
+.chapter-demo .nav-logo-label{position:relative;display:block;flex:0 1 auto;max-width:100%;overflow:hidden}
+.chapter-demo .nav-logo-label img{position:absolute;display:block;max-width:none!important;height:auto!important}
+.nav-logo-home{width:calc(var(--nav-clay-cap) * 3.21336);aspect-ratio:1732/539}
+.nav-logo-home img{width:125.404157%!important;left:-12.933025%;top:-16.697588%}
+.nav-logo-about-me{width:calc(var(--nav-clay-cap) * 5.05063);aspect-ratio:1995/395}
+.nav-logo-about-me img{width:108.872180%!important;left:-4.461153%;top:-39.746835%}
+.nav-logo-themes{width:calc(var(--nav-clay-cap) * 4.09016);aspect-ratio:1996/488}
+.nav-logo-themes img{width:108.817635%!important;left:-4.408818%;top:-18.032787%}
+.nav-logo-curriculum{width:calc(var(--nav-clay-cap) * 5.79261);aspect-ratio:2039/352}
+.nav-logo-curriculum img{width:106.522805%!important;left:-3.531143%;top:-51.988636%}
+.nav-logo-art-gallery{width:calc(var(--nav-clay-cap) * 6.13663);aspect-ratio:2013/433}
+.nav-logo-art-gallery img{width:107.898659%!important;left:-4.669647%;top:-37.413395%}
+.nav-logo-youtube{width:calc(var(--nav-clay-cap) * 4.31158);aspect-ratio:2048/475}
+.nav-logo-youtube img{width:106.054688%!important;left:-3.076172%;top:-24.421053%}
+@media(max-width:1000px){.chapter-demo .links a{--nav-clay-cap:22px}}
+@media(max-width:350px){.chapter-demo .links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:701px){
+ .chapter-demo .links{flex-wrap:nowrap}
+ .chapter-demo .links a{flex:1 1 0;min-width:0}
+}
