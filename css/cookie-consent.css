@@ -1,0 +1,10 @@
+/* Preserve the approved clay surfaces; keep consent controls reachable on small screens. */
+#cookieBanner[hidden] { display:none !important; }
+#cookieBanner { z-index:10000; max-height:calc(100dvh - 24px); overflow-y:auto; }
+#cookieBanner .row { display:flex; gap:14px; }
+#cookieBanner .btn { min-height:44px; min-width:112px; flex:1; }
+#cookieSettings { min-height:44px; }
+@media(max-width:700px) {
+  #cookieBanner { padding:24px; }
+  #cookieBanner .ja { display:block; font-size:12px; line-height:1.5; }
+}

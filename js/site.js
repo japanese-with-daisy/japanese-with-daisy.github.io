@@ -22,7 +22,7 @@ function show({focus=false}={}){
     else{window.scrollTo(0,0);if(focus)current.querySelector('h1')?.focus({preventScroll:true});}
   });
 }
-window.addEventListener('hashchange',()=>{show({focus:true});if(window.gtag)window.gtag('event','page_view',{page_title:document.title,page_location:location.href});});
+window.addEventListener('hashchange',()=>{show({focus:true});if(window.SITE.trackPageView)window.SITE.trackPageView();});
 show();
 document.querySelectorAll('.fl[data-fl]').forEach(el=>{const color=['pink','yellow'].includes(el.dataset.fl)?el.dataset.fl:'white';el.innerHTML=`<img src="img/clay/clay_brand_daisy_${color}.webp" alt="" aria-hidden="true">`;});
 

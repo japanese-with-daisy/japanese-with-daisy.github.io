@@ -11,19 +11,9 @@
 <script>
 /* ===== Settings: edit these two lines ===== */
 window.SITE = {
-  GA_ID: "",        // Google Analytics ID, e.g. "G-ABC123XYZ". Leave empty to turn analytics off.
+  GA_ID: "G-MHLNJT8THF", // Verified existing Japanese with Daisy web stream; see knowledge/website-analytics.md.
   INSTAGRAM_URL: ""   // e.g. "https://www.instagram.com/your_account/"
 };
-/* Google Analytics loads only after the visitor clicks "Accept" in the cookie banner. */
-window.SITE.CONSENT_KEY = "jwd-cookie-consent";
-window.SITE.getConsent = function(){ try { return localStorage.getItem(window.SITE.CONSENT_KEY); } catch(e) { return null; } };
-window.SITE.loadAnalytics = function(){
-  if (!window.SITE.GA_ID || window.SITE._gaLoaded) return;
-  window.SITE._gaLoaded = true;
-  var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+window.SITE.GA_ID;document.head.appendChild(g);
-  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config",window.SITE.GA_ID);
-};
-if (window.SITE.getConsent() === "granted") window.SITE.loadAnalytics();
 </script>
 <title>Japanese with Daisy</title>
 
@@ -44,6 +34,7 @@ if (window.SITE.getConsent() === "granted") window.SITE.loadAnalytics();
 <link rel="stylesheet" href="css/home-compact-demo.css?v=2">
 <link rel="stylesheet" href="css/opening-photos-compact.css?v=2">
 <link rel="stylesheet" href="css/home-desk-actions.css?v=1">
+<link rel="stylesheet" href="css/cookie-consent.css?v=20261210-1">
 </head>
 <body class="chapter-demo site-demo">
 <a class="skip" href="#main-content">Skip to content</a>
@@ -147,7 +138,7 @@ if (window.SITE.getConsent() === "granted") window.SITE.loadAnalytics();
     </div>
   </section>
 </div>
-</main><footer><div class="wrap"><a class="brand clay-wordmark" href="#home"><img src="img/brand/jwd-clay-navy.webp" alt="Japanese with Daisy" width="1600" height="206" loading="lazy" decoding="async"></a><div class="footer-message"><p>At Japanese with Daisy, we want to help you discover the world through Japanese, and bloom as only you can.</p><p class="footer-motto">Learn Japanese. Cultivate Your Mind.<br><em>Bloom as Only You Can.</em></p></div><div class="footer-links"><a href="#curriculum/downloads">Free PDFs</a><a href="#gallery">Art gallery</a><button type="button" class="cookie-link" id="cookieSettings">Cookie settings</button></div></div></footer><script src="js/site.js?v=20261209-6" defer></script><div class="cookie-banner" id="cookieBanner" role="dialog" aria-labelledby="cookieTitle" aria-describedby="cookieText" hidden>
+</main><footer><div class="wrap"><a class="brand clay-wordmark" href="#home"><img src="img/brand/jwd-clay-navy.webp" alt="Japanese with Daisy" width="1600" height="206" loading="lazy" decoding="async"></a><div class="footer-message"><p>At Japanese with Daisy, we want to help you discover the world through Japanese, and bloom as only you can.</p><p class="footer-motto">Learn Japanese. Cultivate Your Mind.<br><em>Bloom as Only You Can.</em></p></div><div class="footer-links"><a href="#curriculum/downloads">Free PDFs</a><a href="#gallery">Art gallery</a><button type="button" class="cookie-link" id="cookieSettings">Cookie settings</button></div></div></footer><script src="js/site.js?v=20261210-1" defer></script><div class="cookie-banner" id="cookieBanner" role="dialog" aria-labelledby="cookieTitle" aria-describedby="cookieText" hidden>
   <b id="cookieTitle">Cookies 🍪</b>
   <p id="cookieText">With your OK, this site uses Google Analytics cookies to count visits and see which pages are read, so Daisy can make the lessons better. Analytics stays off unless you click “Accept”.</p>
   <p class="ja" lang="ja">同意いただいた場合のみ、Google Analytics のクッキーで訪問数や読まれたページを集計します。「Accept」を押すまではアクセス解析を行いません。</p>
@@ -156,28 +147,5 @@ if (window.SITE.getConsent() === "granted") window.SITE.loadAnalytics();
     <button type="button" class="btn ivory no" id="cookieReject">Reject</button>
   </div>
 </div>
-<script>
-(function(){
-  var S=window.SITE, box=document.getElementById("cookieBanner");
-  if(!S.GA_ID){ var l=document.getElementById("cookieSettings"); if(l) l.hidden=true; return; }
-  function save(v){ try{ localStorage.setItem(S.CONSENT_KEY,v); }catch(e){} }
-  function clearGaCookies(){
-    document.cookie.split(";").forEach(function(c){
-      var n=c.split("=")[0].trim();
-      if(n.indexOf("_ga")===0){
-        var parts=location.hostname.split("."), d;
-        document.cookie=n+"=; Max-Age=0; path=/";
-        for(var i=0;i<parts.length-1;i++){ d=parts.slice(i).join("."); document.cookie=n+"=; Max-Age=0; path=/; domain=."+d; }
-      }
-    });
-  }
-  document.getElementById("cookieAccept").addEventListener("click",function(){ save("granted"); box.hidden=true; S.loadAnalytics(); });
-  document.getElementById("cookieReject").addEventListener("click",function(){
-    var wasOn=S._gaLoaded; save("denied"); box.hidden=true; clearGaCookies();
-    if(wasOn) location.reload(); // stop the already-loaded Analytics script
-  });
-  document.getElementById("cookieSettings").addEventListener("click",function(){ box.hidden=false; document.getElementById("cookieAccept").focus(); });
-  if(!S.getConsent()) box.hidden=false;
-})();
-</script>
+<script src="js/consent.js?v=20261210-1" defer></script>
 <script src="js/enhancements.js?v=20261209-5" defer></script><script src="js/clay-story-v3.js?v=20261209-6" defer></script><script src="js/reading-and-controls.js?v=20261209-1" defer></script><script src="js/clay-lettering.js?v=20261209-5" defer></script></body></html>
