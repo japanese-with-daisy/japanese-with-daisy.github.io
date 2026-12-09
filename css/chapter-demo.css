@@ -1,5 +1,5 @@
 /* Reference-led chapter/shelf study. Generated clay art, existing content and rooms. */
-:root{--chapter-art:url('../img/chapter-clay/chapter.png');--tab-art:url('../img/chapter-clay/tab.png');--card-art:url('../img/chapter-clay/card.png');--shelf-art:url('../img/chapter-clay/shelf.png');--chapter-serif:Cormorant,Georgia,serif}
+:root{--chapter-art:url('../img/chapter-clay/chapter.webp');--tab-art:url('../img/chapter-clay/tab.webp');--card-art:url('../img/chapter-clay/card.webp');--shelf-art:url('../img/chapter-clay/shelf.webp');--chapter-serif:Cormorant,Georgia,serif}
 .chapter-demo{background:#e6f8ed}
 .chapter-demo .top{position:relative;top:auto;background:#d9f5e5;border:0;box-shadow:none;padding:20px 24px 0}
 .chapter-demo .nav-wrap{position:relative;max-width:1170px;display:flex;flex-direction:column;gap:16px;padding:0 75px 15px;min-height:150px}

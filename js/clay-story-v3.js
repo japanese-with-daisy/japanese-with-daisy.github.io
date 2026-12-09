@@ -2,7 +2,7 @@
 (() => {
   const root='img/clay-story/';
   const q=s=>{const el=document.querySelector(s);if(!el)throw new Error('Clay placement missing: '+s);return el;};
-  function art(name){const img=document.createElement('img');img.src=root+name+'.png';img.alt='';img.className='story-clay';img.width=160;img.height=160;img.setAttribute('aria-hidden','true');img.dataset.clayStory=name;return img;}
+  function art(name){const img=document.createElement('img');img.src=root+name+'.webp';img.alt='';img.className='story-clay';img.width=160;img.height=160;img.setAttribute('aria-hidden','true');img.dataset.clayStory=name;return img;}
   function replace(selector,name){const old=q(selector);const img=art(name);img.className=old.className+' story-clay';old.replaceWith(img);return img;}
   function rack(selector,names,position='prepend'){const row=document.createElement('div');row.className='story-clay-rack';row.setAttribute('aria-hidden','true');names.forEach(n=>row.append(art(n)));q(selector)[position](row);return row;}
   replace('.resource-charm','printer');

@@ -1,24 +1,24 @@
 /* Approved Soft European Clay: six genuine rendered frame families, live text. */
-:root{--e-gallery:url('../img/european-clay/gallery.png');--e-cafe:url('../img/european-clay/cafe.png');--e-corners:url('../img/european-clay/corners.png');--e-oval:url('../img/european-clay/oval.png');--e-chapter:url('../img/european-clay/chapter.png');--e-lesson:url('../img/european-clay/lesson.png');--chapter-art:var(--e-chapter)}
+:root{--e-gallery:url('../img/european-clay/gallery.webp');--e-cafe:url('../img/european-clay/cafe.webp');--e-corners:url('../img/european-clay/corners.webp');--e-oval:url('../img/european-clay/oval.webp');--e-chapter:url('../img/european-clay/chapter.webp');--e-lesson:url('../img/european-clay/lesson.webp');--chapter-art:var(--e-chapter)}
 .site-demo .chapter::before,.site-demo .section-title h2::before{border:0!important;border-image:none!important;background:var(--e-chapter) center/100% 100% no-repeat!important;filter:none!important}
 .site-demo .home-title{height:190px;padding-inline:60px}
 .site-demo .home-title h1{white-space:nowrap;font-size:47px}
 .site-demo .section-title h2{padding:24px 46px 27px}
 .site-demo .view:not([data-view=home]) .chapter{padding-inline:65px}
 .site-demo .view[data-view] .chapter-set .chapter{padding:22px 44px 25px}
-.site-demo :where(.theme-card,.paper,.letter-note,.field-note,.dl-card,.study-tabs>a,.lesson,.empty-frame,.panel,.consent,.mission-entry,.preview-sheet,.welcome-note,.academic-note){--e-frame:var(--e-corners);--e-slice:36% 18%;--e-slice:36% 18%;--e-rim:40px}
+.site-demo :where(.theme-card,.paper,.letter-note,.field-note,.dl-card,.study-tabs>a,.lesson,.empty-frame,.panel,.consent,.mission-entry,.preview-sheet,.welcome-note,.academic-note){--e-frame:var(--e-corners);--e-slice:36% 18%;--e-rim:40px}
 .site-demo :is(.theme-card,.paper,.letter-note,.field-note,.dl-card,.study-tabs>a,.lesson,.empty-frame,.panel,.consent,.mission-entry,.preview-sheet,.welcome-note,.academic-note)::before{inset:-3px;border:solid transparent!important;border-width:var(--e-rim)!important;border-image:var(--e-frame) var(--e-slice) fill/var(--e-rim) stretch!important;background:none!important;filter:none!important}
-.site-demo .theme-card{--e-frame:var(--e-cafe);--e-slice:18% 23%;--e-slice:18% 23%;--e-rim:38px;padding:28px 22px 32px!important}
-.site-demo .theme-card.theme-2{--e-frame:var(--e-corners)}
-.site-demo .theme-card.theme-3{--e-frame:var(--e-chapter);--e-slice:30% 10%;--e-slice:30% 10%;--e-rim:38px}
+.site-demo .theme-card{--e-frame:var(--e-cafe);--e-slice:18% 23%;--e-rim:38px;padding:28px 22px 32px!important}
+.site-demo .theme-card.theme-2{--e-frame:var(--e-corners);--e-slice:36% 18%;}
+.site-demo .theme-card.theme-3{--e-frame:var(--e-chapter);--e-slice:30% 10%;--e-rim:38px}
 .site-demo .theme-card>.room{border-radius:17px;height:195px}
 .site-demo .theme-card .card-content h3{margin-right:42px;font-size:21px}
-.site-demo .paper{--e-frame:var(--e-cafe);--e-slice:18% 23%;--e-slice:18% 23%;--e-rim:40px;padding:38px 30px 35px}
-.site-demo .paper:nth-child(2){--e-frame:var(--e-corners)}
-.site-demo .paper:nth-child(3){--e-frame:var(--e-gallery);--e-slice:25% 19%;--e-slice:25% 19%}
+.site-demo .paper{--e-frame:var(--e-cafe);--e-slice:18% 23%;--e-rim:40px;padding:38px 30px 35px}
+.site-demo .paper:nth-child(2){--e-frame:var(--e-corners);--e-slice:36% 18%;}
+.site-demo .paper:nth-child(3){--e-frame:var(--e-gallery);--e-slice:25% 19%;}
 .site-demo .letter-note{--e-frame:var(--e-corners);--e-slice:36% 18%;padding:39px 40px 44px}
-.site-demo .letter-note:nth-child(2){--e-frame:var(--e-cafe);--e-slice:18% 23%;--e-slice:18% 23%}
-.site-demo .academic-note{--e-frame:var(--e-chapter);--e-slice:30% 10%;--e-slice:30% 10%;padding:35px 44px}
+.site-demo .letter-note:nth-child(2){--e-frame:var(--e-cafe);--e-slice:18% 23%;}
+.site-demo .academic-note{--e-frame:var(--e-chapter);--e-slice:30% 10%;padding:35px 44px}
 .site-demo .about-portrait{padding:0;width:260px;top:225px;height:330px;background:none!important}
 .site-demo .about-portrait::before{border:0!important;border-image:none!important;background:none!important}
 .site-demo .about-portrait::after{content:'';display:block!important;position:absolute;inset:-13px -15px -9px;z-index:2;background:var(--e-oval) center/100% 100% no-repeat;pointer-events:none}
@@ -29,29 +29,29 @@
 .site-demo .theme-2 .room-frame::before{border-image-source:var(--e-corners)}
 .site-demo .theme-3 .room-frame::before{border-image-source:var(--e-gallery);border-image-slice:25% fill}
 .site-demo .field-note{padding:30px;--e-rim:31px}
-.site-demo .theme-1 .field-note{--e-frame:var(--e-cafe)}
-.site-demo .theme-3 .field-note{--e-frame:var(--e-gallery);--e-slice:25% 19%;--e-slice:25% 19%}
-.site-demo .dl-card{--e-frame:var(--e-cafe);--e-slice:18% 23%;--e-slice:18% 23%;padding:43px 27px 37px}
-.site-demo .dl-card:nth-child(2){--e-frame:var(--e-corners)}
-.site-demo .dl-card:nth-child(3){--e-frame:var(--e-gallery);--e-slice:25% 19%;--e-slice:25% 19%}
+.site-demo .theme-1 .field-note{--e-frame:var(--e-cafe);--e-slice:18% 23%;}
+.site-demo .theme-3 .field-note{--e-frame:var(--e-gallery);--e-slice:25% 19%;}
+.site-demo .dl-card{--e-frame:var(--e-cafe);--e-slice:18% 23%;padding:43px 27px 37px}
+.site-demo .dl-card:nth-child(2){--e-frame:var(--e-corners);--e-slice:36% 18%;}
+.site-demo .dl-card:nth-child(3){--e-frame:var(--e-gallery);--e-slice:25% 19%;}
 .site-demo .study-tabs>a{--e-frame:var(--e-corners);--e-slice:36% 18%;padding:35px 30px}
-.site-demo .study-tabs>a:nth-child(2){--e-frame:var(--e-chapter);--e-slice:30% 10%;--e-slice:30% 10%}
-.site-demo .study-tabs>a:nth-child(3){--e-frame:var(--e-cafe)}
-.site-demo .lesson{--e-frame:var(--e-cafe);--e-slice:18% 23%;--e-slice:18% 23%;padding:37px 32px}
-.site-demo .lesson:nth-child(even){--e-frame:var(--e-corners)}
+.site-demo .study-tabs>a:nth-child(2){--e-frame:var(--e-chapter);--e-slice:30% 10%;}
+.site-demo .study-tabs>a:nth-child(3){--e-frame:var(--e-cafe);--e-slice:18% 23%;}
+.site-demo .lesson{--e-frame:var(--e-cafe);--e-slice:18% 23%;padding:37px 32px}
+.site-demo .lesson:nth-child(even){--e-frame:var(--e-corners);--e-slice:36% 18%;}
 .site-demo .llist li::before{border-image-source:var(--e-chapter);border-image-slice:30% 10% fill;border-image-width:27px}
-.site-demo .empty-frame{--e-frame:var(--e-gallery);--e-slice:25% 19%;--e-slice:25% 19%;--e-rim:46px;padding:46px;aspect-ratio:1.15}
-.site-demo .empty-frame:nth-child(2){--e-frame:var(--e-cafe);--e-slice:18% 23%;--e-slice:18% 23%}
-.site-demo .empty-frame:nth-child(3){--e-frame:var(--e-corners);--e-slice:36% 18%;--e-slice:36% 18%}
+.site-demo .empty-frame{--e-frame:var(--e-gallery);--e-slice:25% 19%;--e-rim:46px;padding:46px;aspect-ratio:1.15}
+.site-demo .empty-frame:nth-child(2){--e-frame:var(--e-cafe);--e-slice:18% 23%;}
+.site-demo .empty-frame:nth-child(3){--e-frame:var(--e-corners);--e-slice:36% 18%;}
 .site-demo .empty-frame img{opacity:1}
 .site-demo .panel{--e-frame:var(--e-corners);--e-slice:36% 18%;padding:48px;--e-rim:42px}
-.site-demo .consent{--e-frame:var(--e-cafe);--e-slice:18% 23%;--e-slice:18% 23%;--e-rim:32px;padding:36px}
+.site-demo .consent{--e-frame:var(--e-cafe);--e-slice:18% 23%;--e-rim:32px;padding:36px}
 .site-demo .mission-entry{--e-frame:var(--e-corners);--e-slice:36% 18%;padding:38px 31px}
-.site-demo .mission-entry:nth-child(2){--e-frame:var(--e-cafe);--e-slice:18% 23%;--e-slice:18% 23%}
-.site-demo .mission-entry:nth-child(3){--e-frame:var(--e-gallery);--e-slice:25% 19%;--e-slice:25% 19%}
-.site-demo .welcome-note{--e-frame:var(--e-chapter);--e-slice:30% 10%;--e-slice:30% 10%;padding:39px 45px}
-.site-demo .preview-sheet{--e-frame:var(--e-cafe);--e-slice:18% 23%;--e-slice:18% 23%;--e-rim:30px;padding:32px 22px}
-.site-demo .preview-sheet:nth-child(2){--e-frame:var(--e-gallery);--e-slice:25% 19%;--e-slice:25% 19%}
+.site-demo .mission-entry:nth-child(2){--e-frame:var(--e-cafe);--e-slice:18% 23%;}
+.site-demo .mission-entry:nth-child(3){--e-frame:var(--e-gallery);--e-slice:25% 19%;}
+.site-demo .welcome-note{--e-frame:var(--e-chapter);--e-slice:30% 10%;padding:39px 45px}
+.site-demo .preview-sheet{--e-frame:var(--e-cafe);--e-slice:18% 23%;--e-rim:30px;padding:32px 22px}
+.site-demo .preview-sheet:nth-child(2){--e-frame:var(--e-gallery);--e-slice:25% 19%;}
 .site-demo .clay-clip{display:none}
 .site-demo .links a[aria-current=page]{color:#244d6b!important}
 .site-demo .scattered-daisy{z-index:3}
