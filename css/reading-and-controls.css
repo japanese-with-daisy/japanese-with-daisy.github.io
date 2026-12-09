@@ -1,0 +1,72 @@
+/* Approved refinements: frame hierarchy, useful previews and tactile controls. */
+/* The chapter plates keep their original thickness; content frames step down. */
+.site-demo .theme-card,.site-demo .theme-card.theme-3{--e-rim:28px}
+.site-demo :is(.paper,.letter-note,.dl-card,.study-tabs>a){--e-rim:26px}
+.site-demo :is(.mission-entry,.lesson){--e-rim:23px}
+.site-demo :is(.field-note,.academic-note,.welcome-note,.consent){--e-rim:18px}
+.site-demo .field-note{padding:25px}
+.site-demo .academic-note{padding:28px 35px}
+.site-demo .welcome-note{padding:32px 38px}
+.site-demo .theme-card{scroll-margin-top:24px}
+
+/* A close look at the real sheets, with their original downloads intact. */
+.site-demo .resource-layout{grid-template-columns:minmax(0,1fr);gap:32px;max-width:1120px}
+.site-demo .resource-copy{max-width:none;padding-right:115px}
+.site-demo .resource-copy h2{max-width:690px}
+.site-demo .resource-copy h2 br{display:none}
+.site-demo .resource-copy p{max-width:680px}
+.site-demo .resource-charm{position:absolute;right:8px;top:12px;width:95px;height:105px}
+.site-demo .resource-previews{gap:32px;align-items:stretch}
+.site-demo .preview-sheet{--e-rim:24px;padding:29px 25px;display:flex;flex-direction:column;min-width:0;transform:none;margin:0}
+.site-demo .preview-sheet:last-child{margin:0;transform:none}
+.site-demo .pdf-detail{display:block;overflow:hidden;border-radius:8px;background:#fff;aspect-ratio:1.85}
+.site-demo .pdf-detail img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.site-demo .preview-caption{display:block;font-size:12px;margin-top:8px;color:#365c74}
+.site-demo .sheet-label{text-align:left;gap:8px;flex:1;margin-top:17px}
+.site-demo .sheet-label strong{font-size:24px;line-height:1.2}
+.site-demo .download-audience{display:block;font:600 13px/1.5 var(--sans);color:#235f8a}
+.site-demo .download-description{display:block;font:400 16px/1.6 var(--sans);color:#244d6b}
+.site-demo .sheet-label .download-action{display:block;font:600 16px/1.4 var(--sans);margin-top:8px;min-height:44px;padding:12px 0 0}
+.site-demo .dl-card{padding:33px 25px 30px;display:flex;flex-direction:column}
+.site-demo .dl-card>img:not(.scattered-daisy):not(.story-card-badge){height:auto;aspect-ratio:16/10;object-fit:contain;object-position:top;width:100%;border-radius:7px}
+.site-demo .dl-card.tall>img:not(.scattered-daisy):not(.story-card-badge){height:240px;aspect-ratio:auto;object-fit:contain}
+.site-demo .dl-card .cap{display:flex;flex-direction:column;align-items:stretch;gap:9px;flex:1;text-align:left;margin-top:20px}
+.site-demo .dl-card .cap>.btn,.site-demo .dl-card .pair{margin-top:auto;padding-top:14px}
+.site-demo .dl-card .cap>.btn{align-self:center;min-width:160px;margin-top:auto}
+.site-demo .dl-card .download-description{margin-bottom:8px}
+.site-demo .dl-card>.story-card-badge{top:215px;right:14px}
+
+.theme-jump{display:none}
+/* Existing rendered clay slabs provide the numbered mobile shortcuts. */
+.site-demo .theme-jump a{--clay-art:var(--mint-art);--clay-rim:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:11px 5px;min-height:84px;min-width:44px;text-align:center;text-decoration:none;color:#244d6b;font:600 13px/1.25 var(--sans)}
+.site-demo .theme-jump a:nth-child(2){--clay-art:var(--peach-art)}
+.site-demo .theme-jump a:nth-child(3){--clay-art:var(--sky-art)}
+.site-demo .theme-jump b{font:800 22px/1.1 Nunito,var(--sans)}
+
+/* Movement is brief and only responds to an intentional press. */
+.site-demo :is(a.btn,button.btn,.menu-toggle,.theme-jump a,.llist li>a,.footer-links a,.cookie-link,.yt-all){min-height:44px;min-width:44px;transition:transform 120ms ease;touch-action:manipulation}
+.site-demo :is(a.btn,button.btn,.menu-toggle,.theme-jump a,.llist li>a,.footer-links a,.cookie-link,.yt-all)::before{transition:filter 120ms ease;filter:drop-shadow(0 4px 2px #244d6b25)}
+.site-demo :is(a.btn,button.btn,.menu-toggle,.theme-jump a,.llist li>a,.footer-links a,.cookie-link,.yt-all):is(:active,.is-clay-pressed){transform:translateY(2px) scale(.985);box-shadow:none!important}
+.site-demo :is(a.btn,button.btn,.menu-toggle,.theme-jump a,.llist li>a,.footer-links a,.cookie-link,.yt-all):is(:active,.is-clay-pressed)::before{filter:drop-shadow(0 1px 1px #244d6b20)}
+.site-demo a.dl-card:active .btn{transform:translateY(2px) scale(.985)}
+.site-demo a.dl-card:active .btn::before{filter:drop-shadow(0 1px 1px #244d6b20)}
+.site-demo :is(a,button,summary):focus-visible{outline:3px solid #235f8a!important;outline-offset:5px}
+.site-demo .links a:active::before{filter:drop-shadow(0 1px 1px #244d6b20)}
+@media(max-width:700px){
+ .site-demo .theme-jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 auto 32px;max-width:420px}
+ .site-demo .theme-card,.site-demo .theme-card.theme-3{--e-rim:26px}
+ .site-demo :is(.mission-entry,.lesson){--e-rim:22px}
+ .site-demo :is(.field-note,.academic-note,.welcome-note,.consent){--e-rim:17px}
+ .site-demo .field-note{padding:25px}.site-demo .academic-note{padding:27px 25px}.site-demo .welcome-note{padding:29px 27px}
+ .site-demo .resource-copy{padding-right:0}.site-demo .resource-copy h2{padding-right:65px;font-size:34px}.site-demo .resource-charm{width:65px;height:72px;top:18px;right:0}
+ .site-demo .resource-previews{grid-template-columns:minmax(0,1fr);gap:28px;max-width:480px;width:100%;margin:auto}
+ .site-demo .preview-sheet{padding:27px 23px;--e-rim:22px}
+ .site-demo .sheet-label strong{font-size:23px}
+ .site-demo .dl-card{padding:32px 24px;--e-rim:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ .site-demo :is(a,button),.site-demo :is(a,button)::before{transition:none!important}
+ .site-demo :is(a.btn,button.btn,.menu-toggle,.theme-jump a,.llist li>a,.footer-links a,.cookie-link,.yt-all):is(:active,.is-clay-pressed),.site-demo a.dl-card:active .btn{transform:none!important}
+}
+
+.site-demo .dl-vocab .dl-card>.scattered-daisy{background:none!important}

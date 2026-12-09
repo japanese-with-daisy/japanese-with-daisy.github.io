@@ -17,3 +17,7 @@ Generation prompts and original image masters are retained in the private projec
 - `img/chapter-clay/`: generated shelf, tab and frame assets from the approved shelf-navigation concept.
 - `img/european-clay/`: original matte clay frame images derived from Daisy’s approved restrained European moodboard. Labels remain live HTML.
 - `img/clay-story/`: thirty original clay objects matched to the existing page copy. Generated with the built-in image_gen tool. Source PNGs and prompts are retained in the private shared project.
+
+## PDF detail previews (2026-12-09)
+
+`img/pdf-previews/` contains cropped first-page renders of the existing public Hiragana Chart and N5 Verbs Plain Form Quiz PDFs. Original teaching text and files are unchanged. Poppler rendering and lossless WebP encoding; no generated learning characters. Source files remain in `downloads/`.
