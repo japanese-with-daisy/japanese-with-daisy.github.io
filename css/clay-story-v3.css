@@ -1,0 +1,53 @@
+/* Real generated matte clay, with the site's copy remaining live text. */
+.story-clay{object-fit:contain;pointer-events:none;flex:none}
+.story-clay-rack{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 18px}
+.story-clay-rack>.story-clay{width:100px;height:100px}
+.letter-note .story-clay-rack{min-height:125px;margin-bottom:14px}
+.letter-note .story-clay-rack>.story-clay{width:100px;height:112px;min-width:0}
+.theme-copy>.story-clay-rack{justify-content:flex-start;margin:22px 0 10px;gap:24px}
+.theme-copy>.story-clay-rack>.story-clay{width:84px;height:84px}
+.explore-section .section-title>.story-clay{width:70px;height:70px;margin-left:12px}
+.lesson-marker>.story-clay{width:76px;height:76px;margin-left:auto}
+.site-demo .dl-card>.story-card-badge{position:absolute;width:76px;height:76px;right:15px;top:190px;background:none!important;border-radius:0;transform:rotate(9deg)}
+.site-demo .dl-sub>.story-clay{display:inline-block;width:70px;height:70px;vertical-align:middle;margin-left:16px}
+.story-message{display:block;width:100px;height:85px;margin:10px 0 0}
+.site-demo .gallery-shelf>.story-clay{width:140px;height:145px}
+.daisy-flower-host{position:relative}
+.scattered-daisy{position:absolute!important;z-index:3;display:block!important;width:var(--flower-size)!important;height:var(--flower-size)!important;max-width:none!important;margin:0!important;padding:0!important;object-fit:contain!important;pointer-events:none!important;user-select:none;transform:rotate(var(--flower-rotation));background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.daisy-corner-0{top:-13px;left:5px}.daisy-corner-1{top:-10px;right:5px}
+.daisy-corner-2{bottom:-13px;left:9px}.daisy-corner-3{bottom:-10px;right:9px}
+.site-demo .room-frame{margin-bottom:17px}
+.section-title.daisy-flower-host>.scattered-daisy{top:-6px}
+.theme-intro.daisy-flower-host>.scattered-daisy{top:17px}.theme-intro>.daisy-corner-0{left:calc(50% - 190px)}.theme-intro>.daisy-corner-1{right:calc(50% - 190px)}
+.mission-entry>.scattered-daisy,.lesson-marker>.scattered-daisy{top:-18px}
+.site-demo .gallery-shelf>.scattered-daisy{top:auto;bottom:0}
+.site-demo .empty.daisy-flower-host{padding-top:24px;padding-bottom:18px;margin-top:32px}
+@media(max-width:700px){
+ .site-demo .academic-note{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px}
+ .site-demo .academic-note>div{grid-column:2;grid-row:1/span 2}
+ .site-demo .academic-note>.story-clay{display:block;grid-column:1;grid-row:2;width:44px;height:58px}
+ .story-clay-rack{gap:12px}.story-clay-rack>.story-clay{width:82px;height:82px}
+ .letter-note .story-clay-rack{min-height:96px;gap:8px}.letter-note .story-clay-rack>.story-clay{width:calc((100% - 16px)/3);max-width:100px;height:92px}
+ .theme-copy>.story-clay-rack{gap:18px}.theme-copy>.story-clay-rack>.story-clay{width:70px;height:70px}
+ .explore-section .section-title>.story-clay{width:45px;height:45px;margin-left:0}
+ .lesson-marker>.story-clay{width:57px;height:57px}
+ .site-demo .dl-card>.story-card-badge{width:66px;height:66px;right:14px;top:195px}
+ .site-demo .dl-sub>.story-clay{width:52px;height:52px;margin-left:9px}
+ .site-demo .gallery-shelf>.story-clay{display:block!important;width:62px;height:90px}
+ .site-demo .gallery-shelf{gap:8px}.site-demo .gallery-shelf>p{font-size:22px;min-width:0}
+ .scattered-daisy{width:27px!important;height:27px!important}
+ .daisy-corner-0{top:-10px;left:4px}.daisy-corner-1{top:-9px;right:4px}.daisy-corner-2{bottom:-10px;left:5px}.daisy-corner-3{bottom:-9px;right:5px}
+ .theme-intro.daisy-flower-host>.scattered-daisy{top:23px}.theme-intro>.daisy-corner-0{left:5px}.theme-intro>.daisy-corner-1{right:5px}
+ .theme-intro.daisy-flower-host{padding-inline:34px}
+}
+
+/* Small display shelves give the objects a place in each story. */
+.story-clay-rack{position:relative;isolation:isolate;padding:0 12px 19px}
+.story-clay-rack::after{content:'';position:absolute;z-index:-1;left:0;right:0;bottom:0;height:21px;background:var(--shelf-art) center/100% 125px no-repeat;pointer-events:none}
+.letter-note .story-clay-rack{margin-bottom:25px}
+.theme-copy>.story-clay-rack{width:max-content;max-width:100%;margin-bottom:18px}
+.howto>.story-clay-rack{width:max-content;max-width:100%;margin:0 auto 28px}
+.site-demo .chapter>.scattered-daisy,.site-demo .home-title>.scattered-daisy{width:48px!important;height:48px!important;top:7px}
+.site-demo .chapter>.daisy-corner-0,.site-demo .home-title>.daisy-corner-0{left:-13px}
+.site-demo .chapter>.daisy-corner-1,.site-demo .home-title>.daisy-corner-1{right:-13px;top:auto;bottom:4px}
+@media(max-width:700px){.site-demo .chapter>.scattered-daisy,.site-demo .home-title>.scattered-daisy{width:31px!important;height:31px!important}.site-demo .chapter>.daisy-corner-0,.site-demo .home-title>.daisy-corner-0{left:-3px}.site-demo .chapter>.daisy-corner-1,.site-demo .home-title>.daisy-corner-1{right:-3px}.story-clay-rack{padding-inline:7px}}

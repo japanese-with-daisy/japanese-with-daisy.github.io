@@ -13,3 +13,7 @@
 Generation prompts and original image masters are retained in the private project design archive, outside the published site.
 
 - `img/clay-ui/*.png`: five original transparent matte-clay slabs (mint, peach, sky, lavender, butter) generated with the built-in image_gen tool for the approved colorful redesign. CSS nine-slice rendering preserves their rounded edges and material; all visible text remains HTML. Source references are the previously generated clay bowl and book. Prompt records and masters are retained in the private project archive.
+
+- `img/chapter-clay/`: generated shelf, tab and frame assets from the approved shelf-navigation concept.
+- `img/european-clay/`: original matte clay frame images derived from Daisy’s approved restrained European moodboard. Labels remain live HTML.
+- `img/clay-story/`: thirty original clay objects matched to the existing page copy. Generated with the built-in image_gen tool. Source PNGs and prompts are retained in the private shared project.
