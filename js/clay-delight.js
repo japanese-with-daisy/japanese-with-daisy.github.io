@@ -30,20 +30,11 @@ function wrapObject(img,kind,label){
 }
 wrapObject($('.shelf-deco-left'),'book','Turn the little clay book');
 wrapObject($('#hiragana [data-clay-story="pencil"]'),'pencil','Give the clay pencil a little wiggle');
-// 5. Small discoveries use the surrounding topic and accurate native Japanese text.
-const discoveries=[
-{selector:'.theme-1 .field-note [data-clay-story="flashcards"]',kind:'book',title:'A little Japanese',copy:'Try one word, then one short sentence. A little practice is a lovely place to start.',href:'#curriculum/hiragana',label:'Explore hiragana'},
-{selector:'.theme-2 [data-clay-story="teapot"]',kind:'tea',title:'Tea time',copy:'お茶（おちゃ） means “tea”. Have you tried Japanese green tea?',href:'#themes/culture',label:'Explore culture & life'},
-{selector:'[data-clay-story="school_lunch"]',kind:'wiggle',title:'School lunch',copy:'給食（きゅうしょく） means “school lunch”. What did you enjoy eating at school?',href:'#themes/education',label:'Explore school life'},
-{selector:'[data-clay-story="broom_dustpan"]',kind:'wiggle',title:'Cleaning time',copy:'掃除（そうじ） means “cleaning”. Explore cleaning time, clubs and a teacher’s day with Daisy.',href:'#themes/education',label:'Explore school life'},
-{selector:'.resource-charm',kind:'wiggle',title:'A little practice',copy:'Keep a kana chart beside you, or try a verb quiz. Print the sheets and learn at your own pace.',href:'#curriculum/downloads',label:'Download free PDFs'}
-];
-for(const d of discoveries){const img=$(d.selector);if(!img)continue;const src=img.src;const b=wrapObject(img,d.kind,'Discover: '+d.title);if(!b)continue;b.classList.add('has-discovery');const plus=document.createElement('span');plus.className='discovery-plus';plus.setAttribute('aria-hidden','true');plus.textContent='+';b.append(plus);b.addEventListener('click',()=>openInfo(b,{...d,src}));}
 // Give the already visible matcha cup a steam response without making it a link.
 wrapObject($('.theme-card.theme-2 .card-prop'),'tea','Make a little steam rise from the tea');
 // 3. A short once-per-page bloom at the actual footer. No reading-progress tracking.
 const footer=$('footer'),garden=document.createElement('div');garden.className='footer-garden';garden.setAttribute('aria-hidden','true');
-for(let n=0;n<9;n++){const stem=document.createElement('span');stem.className='garden-stem';stem.style.setProperty('--bloom-delay',(n*.08)+'s');stem.style.setProperty('--stem-height',(26+(n%3)*9)+'px');stem.append(art('img/clay/clay_brand_daisy_'+(n%4===0?'pink':n%3===0?'yellow':'white')+'.webp'));garden.append(stem);}footer.prepend(garden);
+for(let n=0;n<1;n++){const stem=document.createElement('span');stem.className='garden-stem';stem.style.setProperty('--bloom-delay',(n*.08)+'s');stem.style.setProperty('--stem-height',(26+(n%3)*9)+'px');stem.append(art('img/clay/clay_brand_daisy_'+(n%4===0?'pink':n%3===0?'yellow':'white')+'.webp'));garden.append(stem);}footer.prepend(garden);
 const bloomed=new Set();let route=current();function bloom(){if(!bloomed.has(route)){bloomed.add(route);garden.classList.add('is-bloomed');}}
 const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))bloom();},{threshold:.6});observer.observe(garden);
 window.addEventListener('hashchange',()=>{const next=current();if(next!==route){route=next;garden.classList.toggle('is-bloomed',bloomed.has(route));}});
@@ -58,12 +49,4 @@ function galleryFrames(){
  });
 }
 galleryFrames();new MutationObserver(galleryFrames).observe($('#galleryBox'),{childList:true,subtree:true});
-// 6. Japan's calendar chooses the initial season. Visitors can explore the four corners.
-const seasonData={spring:{name:'Spring',src:'img/clay/clay_japan_sakura.webp',copy:'A little cherry blossom for spring.'},summer:{name:'Summer',src:'img/delight/summer-wind-chime.webp',copy:'A little clay wind chime for summer.'},autumn:{name:'Autumn',src:'img/delight/autumn-leaf.webp',copy:'A warm little leaf for autumn.'},winter:{name:'Winter',src:'img/delight/winter-snowflake.webp',copy:'A little snowflake for winter.'}};
-const month=Number(new Intl.DateTimeFormat('en',{timeZone:'Asia/Tokyo',month:'numeric'}).format(new Date()));let season=month>=3&&month<=5?'spring':month>=6&&month<=8?'summer':month>=9&&month<=11?'autumn':'winter';
-const corner=document.createElement('div');corner.className='season-corner';corner.innerHTML='<img alt=""><div><p class="season-caption"></p><fieldset><legend>Choose a seasonal detail</legend></fieldset></div>';const field=corner.querySelector('fieldset');
-for(const [key,v]of Object.entries(seasonData)){const label=document.createElement('label'),input=document.createElement('input');input.type='radio';input.name='clay-season';input.value=key;input.addEventListener('change',()=>{season=key;setSeason();});label.append(input,document.createTextNode(v.name));field.append(label);}footer.append(corner);
-const charms=[...document.querySelectorAll('.view .chapter')].map(h=>{const i=art('','seasonal-charm');h.append(i);return i;});
-function setSeason(){const v=seasonData[season];charms.forEach(i=>{i.src=v.src;i.dataset.season=season;});corner.querySelector('img').src=v.src;corner.querySelector('img').alt=v.name+' clay decoration';corner.querySelector('.season-caption').textContent=v.copy;corner.querySelectorAll('input').forEach(i=>i.checked=i.value===season);document.documentElement.dataset.claySeason=season;}
-setSeason();
 })();

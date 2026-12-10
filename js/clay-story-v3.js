@@ -33,7 +33,7 @@
   replace('.gallery-shelf>.clay-prop:last-child','envelope');
   const message=art('art_message');message.classList.add('story-message');q('.howto li:nth-child(3)').append(message);
 
-  // Exactly twenty copied daisy flower heads in each page, kept on frame edges.
+  // One flower per decorated frame; keep space clear for reading.
   const arrangements={
     home:[['.home-title',2],['.theme-card',2],['.preview-sheet',2],['.mission-entry',2],['.explore-section .section-title',2]],
     about:[['.chapter',2],['.paper',2],['.academic-note',2],['.letter-note',4],['.teaching-journey .section-title',2]],
@@ -47,7 +47,7 @@
     for(const [selector,count] of groups){
       for(const host of view.querySelectorAll(selector)){
         host.classList.add('daisy-flower-host');
-        for(let i=0;i<count;i++){
+        for(let i=0;i<Math.min(count,1);i++){
           const img=document.createElement('img');img.src='img/clay/clay_brand_daisy_'+colors[n%colors.length]+'.webp';img.alt='';img.setAttribute('aria-hidden','true');img.className='scattered-daisy daisy-corner-'+i;img.width=42;img.height=42;img.loading=page==='home'&&host.classList.contains('home-title')?'eager':'lazy';img.decoding='async';img.style.setProperty('--flower-rotation',((n*29)%55-27)+'deg');img.style.setProperty('--flower-size',(n%3===0?42:34)+'px');host.append(img);n++;
         }
       }
