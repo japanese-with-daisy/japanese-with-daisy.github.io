@@ -57,7 +57,7 @@ fetch("gallery.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(list=>{
   if(!items.length)return;
   const box=document.getElementById("galleryBox");box.innerHTML="";
   const grid=document.createElement("div");grid.className="gallery";
-  items.forEach(v=>{const fig=document.createElement("figure");fig.className="art";
+  items.forEach(v=>{const fig=document.createElement("figure");fig.className="art";if(typeof v.title==="string")fig.dataset.title=v.title;
     const img=document.createElement("img");img.loading="lazy";img.src=v.file;img.alt=v.like?("Drawing: "+v.like):"Learner drawing";
     const cap=document.createElement("figcaption");const q=document.createElement("p");q.className="q";q.textContent=v.like||"";
     const who=document.createElement("div");who.className="who";const sp=document.createElement("span");sp.textContent=v.sign||"A Japanese learner";who.appendChild(sp);
