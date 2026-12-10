@@ -1,0 +1,20 @@
+/* Real matte clay assets, arranged in small topic-related scenes. */
+.clay-scene{display:flex;justify-content:center;align-items:flex-end;gap:8px;max-width:100%;min-width:0;margin:18px 0 22px;pointer-events:none;user-select:none}
+.site-demo .clay-scene>img{display:block;position:static;flex:0 1 108px;width:108px;height:108px;min-width:0;max-width:32%;object-fit:contain;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;transform:none}
+.clay-scene.left{justify-content:flex-start}
+.clay-scene.mini{gap:4px;margin:8px 0 12px}
+.site-demo .clay-scene.mini>img{flex-basis:76px;width:76px;height:76px;max-width:40%}
+.site-demo .clay-scene.compact>img{flex-basis:86px;width:86px;height:86px}
+.site-demo .resource-copy .clay-scene{margin:18px 0}
+.site-demo .letter-note .clay-scene{margin:22px 0 0}
+.site-demo #education .clay-scene{margin-top:12px}
+.site-demo .howto .clay-scene{margin-top:22px}
+@media(max-width:700px){
+ .clay-scene{gap:5px;margin:15px 0 18px}
+ .site-demo .clay-scene>img{flex-basis:86px;width:86px;height:86px}
+ .site-demo .clay-scene.mini>img{flex-basis:70px;width:70px;height:70px}
+ .site-demo .clay-scene.compact>img{flex-basis:74px;width:74px;height:74px}
+}
+@media print{.clay-scene{display:none}}
+
+.site-demo .clay-scene.mini>.card-prop{position:static!important;inset:auto!important;display:block!important;flex:0 1 70px;width:70px!important;height:70px!important;min-width:0;max-width:32%;margin:0!important;transform:none!important}
